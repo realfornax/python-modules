@@ -1,18 +1,17 @@
 class Plant:
-    def __init__(self, name, height, aged):
+    def __init__(self, name: str, height: int, aged: int) -> None:
         self.name = name
         self.height = height
         self.aged = aged
         self.old_height = height
 
-    def grow(self):
+    def grow(self) -> None:
         self.height += 1
 
-    def age(self):
-        self.grow()
+    def age(self) -> None:
         self.aged += 1
 
-    def get_info(self):
+    def get_info(self) -> None:
         print(f"Growth this week: {self.height - self.old_height:+}cm")
 
 
@@ -24,16 +23,17 @@ if __name__ == "__main__":
     print(f"{rose.name}: {rose.height}cm, {rose.aged} days old")
     print(f"{sunflower.name}: {sunflower.height}cm, {sunflower.aged} days old")
     print(f"{cactus.name}: {cactus.height}cm, {cactus.aged} days old")
-    i = 0
-    while i < 7:
+    for x in range(6):
         rose.age()
+        rose.grow()
         sunflower.age()
+        sunflower.grow()
         cactus.age()
-        i += 1
+        cactus.grow()
     print("=== Day 7 ===")
     print(f"{rose.name}: {rose.height}cm, {rose.aged} days old")
-    print(f"{sunflower.name}: {sunflower.height}cm, {sunflower.aged} days old")
-    print(f"{cactus.name}: {cactus.height}cm, {cactus.aged} days old")
     rose.get_info()
+    print(f"{sunflower.name}: {sunflower.height}cm, {sunflower.aged} days old")
     sunflower.get_info()
+    print(f"{cactus.name}: {cactus.height}cm, {cactus.aged} days old")
     cactus.get_info()
