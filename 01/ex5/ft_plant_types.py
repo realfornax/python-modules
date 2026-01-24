@@ -36,7 +36,7 @@ class Vegetable(Plant):
                  harvest_season: str, nutritional_value: str) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
-        self.nutritional_value = nutritional_value    
+        self.nutritional_value = nutritional_value
 
 
 if __name__ == "__main__":
