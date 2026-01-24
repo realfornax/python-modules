@@ -20,19 +20,21 @@ class SecurePlant:
             print(f"Invalid operation attempted: age {age} days [REJECTED]")
             print("Security: Negative age rejected")
 
-    def get_height(self) -> None:
-        print(f"{self._height}")
+    def get_height(self) -> int:
+        return self._height
 
-    def get_age(self) -> None:
-        print(f"{self._age}")
+    def get_age(self) -> int:
+        return self._age
 
 
 if __name__ == "__main__":
     print("=== Garden Security System ===")
-    plant_list = [
-        SecurePlant("Rose", 10, 30)
-    ]
-    for x in plant_list:
-        print(f"Plant created: {x.name}")
-        x.set_height(5)
-        x.set_age(5)
+    rose = SecurePlant("Rose", 10, 30)
+    print(f"Plant created: {rose.name}")
+    rose.set_height(25)
+    rose.set_age(30)
+    print()
+    rose.set_height(-5)
+    print()
+    print(f"Current plant: {rose.name} "
+          f"({rose.get_height()}cm, {rose.get_age()} days)")

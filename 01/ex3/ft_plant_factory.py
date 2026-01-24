@@ -15,10 +15,9 @@ if __name__ == "__main__":
         Plant("Sunflower", 80, 45),
         Plant("Fern", 15, 120)
     ]
-
     total = 0
     for x in plant_list:
         print(f"Created: {x.name} ({x.height}cm, {x.age} days)")
         total += 1
-
-    print("\nTotal plants created:", total)
+    print()
+    print("Total plants created:", total)
