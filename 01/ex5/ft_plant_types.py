@@ -4,10 +4,6 @@ class Plant:
         self.height = height
         self.age = age
 
-    def get_info(self) -> str:
-        return (f"{self.name} ({self.__class__.__name__}): "
-                f"{self.height}cm, {self.age} days")
-
 
 class Flower(Plant):
     def __init__(self, name: str, height: int, age: int,
@@ -66,5 +62,5 @@ if __name__ == "__main__":
     ]
     for x in vegetable_list:
         print(f"{x.name} (Vegetable): "
-              f"{x.height}cm, {x.age} days, {x.harvest_season}cm diameter")
+              f"{x.height}cm, {x.age} days, {x.harvest_season} harvest")
         print(f"{x.name} is rich in vitamin {x.nutritional_value}")
