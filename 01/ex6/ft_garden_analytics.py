@@ -17,8 +17,8 @@ class FloweringPlant(Plant):
         self.color = color
 
     def __str__(self) -> str:
-        flower = super().__str__()
-        return f"{flower}, {self.color} flowers (blooming)"
+        plant = super().__str__()
+        return f"{plant}, {self.color} flowers (blooming)"
 
 
 class PrizeFlower(FloweringPlant):
@@ -28,8 +28,8 @@ class PrizeFlower(FloweringPlant):
         self.points = points
 
     def __str__(self):
-        flower = super().__str__()
-        return f"{flower}, Prize points: {self.points}"
+        plant = super().__str__()
+        return f"{plant}, Prize points: {self.points}"
 
 
 class GardenManager:
@@ -90,7 +90,7 @@ class GardenManager:
         print(f"=== {self.owner}'s Garden Report ===")
         print("Plants in garden:")
         for plant in self.plants:
-            print(f"- {plant.__str__()}")
+            print(f"- {plant}")
         print(f"Plant added: {len(self.plants)}, "
               f"Total growth: {self.growth_tracker}cm")
         print(f"Plant types: {self.status.count_types(self.plants)}")
@@ -109,9 +109,9 @@ if __name__ == "__main__":
     alice_garden.grow_all()
     print()
     alice_score = alice_garden.get_summary()
+    bob_score = 92
     print()
     print(f"Height validation test: {GardenManager.validate_plant(5)}")
-    bob_score = 92
     print(f"Garden scores - {alice_garden.owner}: "
           f"{alice_score}, Bob: {bob_score}")
     print(f"Total gardens managed: {len(manager)}")

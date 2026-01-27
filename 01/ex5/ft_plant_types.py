@@ -42,25 +42,27 @@ if __name__ == "__main__":
         Flower("Sunflower", 80, 45, "yellow")
     ]
     print()
-    for x in flower_list:
-        print(f"{x.name} (Flower): "
-              f"{x.height}cm, {x.age} days, {x.color} color")
-        x.bloom()
+    for plant in flower_list:
+        print(f"{plant.name} (Flower): "
+              f"{plant.height}cm, {plant.age} days, {plant.color} color")
+        plant.bloom()
     tree_list = [
         Tree("Oak", 500, 1825, 50),
         Tree("Teak", 300, 2305, 46)
     ]
     print()
-    for x in tree_list:
-        print(f"{x.name} (Tree): "
-              f"{x.height}cm, {x.age} days, {x.trunk_diameter}cm diameter")
-        x.produce_shade()
+    for plant in tree_list:
+        print(f"{plant.name} (Tree): "
+              f"{plant.height}cm, {plant.age} days, "
+              f"{plant.trunk_diameter}cm diameter")
+        plant.produce_shade()
     print()
     vegetable_list = [
         Vegetable("Tomato", 80, 90, "summer", "C"),
         Vegetable("Potato", 65, 126, "winter", "D"),
     ]
-    for x in vegetable_list:
-        print(f"{x.name} (Vegetable): "
-              f"{x.height}cm, {x.age} days, {x.harvest_season} harvest")
-        print(f"{x.name} is rich in vitamin {x.nutritional_value}")
+    for plant in vegetable_list:
+        print(f"{plant.name} (Vegetable): "
+              f"{plant.height}cm, {plant.age} days, "
+              f"{plant.harvest_season} harvest")
+        print(f"{plant.name} is rich in vitamin {plant.nutritional_value}")
