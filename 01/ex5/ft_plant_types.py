@@ -43,7 +43,7 @@ if __name__ == "__main__":
     ]
     print()
     for x in flower_list:
-        print(f"{x.name} ({x.__class__.__name__}): "
+        print(f"{x.name} (Flower): "
               f"{x.height}cm, {x.age} days, {x.color} color")
         x.bloom()
     tree_list = [
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     ]
     print()
     for x in tree_list:
-        print(f"{x.name} ({x.__class__.__name__}): "
+        print(f"{x.name} (Tree): "
               f"{x.height}cm, {x.age} days, {x.trunk_diameter}cm diameter")
         x.produce_shade()
     print()
@@ -61,6 +61,6 @@ if __name__ == "__main__":
         Vegetable("Potato", 65, 126, "winter", "D"),
     ]
     for x in vegetable_list:
-        print(f"{x.name} ({x.__class__.__name__}): "
+        print(f"{x.name} (Vegetable): "
               f"{x.height}cm, {x.age} days, {x.harvest_season} harvest")
         print(f"{x.name} is rich in vitamin {x.nutritional_value}")

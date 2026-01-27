@@ -34,26 +34,23 @@ class PrizeFlower(FloweringPlant):
 
 class GardenManager:
     class GardenStatus:
-        @staticmethod
         def calculate_statistics(plants: list) -> int:
             score = 0
             for plant in plants:
                 score += plant.height
-                if plant.__class__.__name__ == "FloweringPlant":
+                if isinstance(plant, FloweringPlant):
                     score += 15
-                if plant.__class__.__name__ == "PrizeFlower":
-                    score += 15
+                if isinstance(plant, PrizeFlower):
                     score += plant.points
             return score
         calculate_statistics = staticmethod(calculate_statistics)
 
-        @staticmethod
         def count_types(plants: list) -> str:
             regular, flower, prize = 0, 0, 0
             for plant in plants:
-                if plant.__class__.__name__ == "PrizeFlower":
+                if isinstance(plant, PrizeFlower):
                     prize += 1
-                elif plant.__class__.__name__ == "FloweringPlant":
+                elif isinstance(plant, FloweringPlant):
                     flower += 1
                 else:
                     regular += 1
@@ -74,7 +71,6 @@ class GardenManager:
         return managers
     create_garden_network = classmethod(create_garden_network)
 
-    @staticmethod
     def validate_plant(height: int) -> bool:
         return height >= 0
     validate_plant = staticmethod(validate_plant)
