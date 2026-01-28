@@ -7,7 +7,6 @@ class Plant:
 
 if __name__ == "__main__":
     print("=== Plant Factory Output ===")
-
     plant_list = [
         Plant("Rose", 25, 30),
         Plant("Oak", 200, 365),
