@@ -1,0 +1,45 @@
+def garden_operations():
+    print("Testing ValueError...")
+    try:
+        int("abc")
+    except ValueError:
+        print("Caught ValueError: invalid literal of int()")
+    print()
+    print("Testing ZeroDivistionError...")
+    try:
+        _ = 1 / 0
+    except ZeroDivisionError as e:
+        print(f"Caught ZeroDivisionError: {e}")
+    print()
+    print("Testing FileNotFoundError...")
+    try:
+        open("missing.txt")
+    except FileNotFoundError as e:
+        print(f"Caught ZeroDivisionError: No such file '{e.filename}'")
+    print()
+    print("Testing KeyError...")
+    try:
+        plant = {"flower": 25}
+        print(plant["missing_plant"])
+    except KeyError as e:
+        print(f"Caught KeyError: {e}")
+    print()
+    print("Testing multiple errors together...")
+    try:
+        int("abc")
+        _ = 1 / 0
+        open("missing.txt")
+    except (ValueError, ZeroDivisionError, FileNotFoundError):
+        print("Caught an error, but program continues!")
+
+
+def test_error_type():
+    print("=== Garden Error Types Demo ===")
+    print()
+    garden_operations()
+    print()
+    print("All error types tested successfully!")
+
+
+if __name__ == "__main__":
+    test_error_type()
