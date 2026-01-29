@@ -10,7 +10,7 @@ class WaterError(GardenError):
     pass
 
 
-def test_custom_error():
+def test_custom_errors():
     print("=== Custom Garden Errors Demo ===")
     print()
     print("Testing PlantError...")
@@ -39,4 +39,4 @@ def test_custom_error():
 
 
 if __name__ == "__main__":
-    test_custom_error()
+    test_custom_errors()

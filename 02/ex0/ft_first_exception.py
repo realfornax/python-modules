@@ -1,4 +1,4 @@
-def check_temperature(temp_str: int) -> None:
+def check_temperature(temp_str) -> None:
     try:
         temp = int(temp_str)
         if temp > 40:
