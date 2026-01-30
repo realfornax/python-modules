@@ -4,6 +4,10 @@ class Plant:
         self.height = height
         self.age = age
 
+    def get_info(self) -> str:
+        name = self.__class__.__name__
+        return f"{self.name} ({name}): {self.height}cm, {self.age} days"
+
 
 class Flower(Plant):
     def __init__(self, name: str, height: int, age: int,
@@ -13,6 +17,10 @@ class Flower(Plant):
 
     def bloom(self) -> None:
         print(f"{self.name} is blooming beatifully!")
+
+    def get_info(self) -> str:
+        plant = super().get_info()
+        return f"{plant}, {self.color} color"
 
 
 class Tree(Plant):
@@ -26,6 +34,10 @@ class Tree(Plant):
         square = 3.14 * (height ** 2)
         print(f"{self.name} provides {square:.0f} square metters of shade")
 
+    def get_info(self) -> str:
+        plant = super().get_info()
+        return f"{plant}, {self.trunk_diameter}cm diameter"
+
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: int, age: int,
@@ -33,6 +45,13 @@ class Vegetable(Plant):
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
+
+    def nutritional(self) -> None:
+        print(f"{self.name} is rich in vitamin {self.nutritional_value}")
+
+    def get_info(self) -> str:
+        plant = super().get_info()
+        return f"{plant}, {self.harvest_season} harvest"
 
 
 if __name__ == "__main__":
@@ -43,8 +62,7 @@ if __name__ == "__main__":
     ]
     print()
     for plant in flower_list:
-        print(f"{plant.name} (Flower): "
-              f"{plant.height}cm, {plant.age} days, {plant.color} color")
+        print(plant.get_info())
         plant.bloom()
     tree_list = [
         Tree("Oak", 500, 1825, 50),
@@ -52,9 +70,7 @@ if __name__ == "__main__":
     ]
     print()
     for plant in tree_list:
-        print(f"{plant.name} (Tree): "
-              f"{plant.height}cm, {plant.age} days, "
-              f"{plant.trunk_diameter}cm diameter")
+        print(plant.get_info())
         plant.produce_shade()
     print()
     vegetable_list = [
@@ -62,7 +78,5 @@ if __name__ == "__main__":
         Vegetable("Potato", 65, 126, "winter", "D"),
     ]
     for plant in vegetable_list:
-        print(f"{plant.name} (Vegetable): "
-              f"{plant.height}cm, {plant.age} days, "
-              f"{plant.harvest_season} harvest")
-        print(f"{plant.name} is rich in vitamin {plant.nutritional_value}")
+        print(plant.get_info())
+        plant.nutritional()

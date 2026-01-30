@@ -3,7 +3,7 @@ class Plant:
         self.name = name
         self.height = height
 
-    def __str__(self) -> str:
+    def get_info(self) -> str:
         return f"{self.name}: {self.height}cm"
 
     def grow(self) -> None:
@@ -16,8 +16,8 @@ class FloweringPlant(Plant):
         super().__init__(name, height)
         self.color = color
 
-    def __str__(self) -> str:
-        plant = super().__str__()
+    def get_info(self) -> str:
+        plant = super().get_info()
         return f"{plant}, {self.color} flowers (blooming)"
 
 
@@ -27,8 +27,8 @@ class PrizeFlower(FloweringPlant):
         super().__init__(name, height, color)
         self.points = points
 
-    def __str__(self):
-        plant = super().__str__()
+    def get_info(self):
+        plant = super().get_info()
         return f"{plant}, Prize points: {self.points}"
 
 
@@ -89,7 +89,7 @@ class GardenManager:
         print(f"=== {self.owner}'s Garden Report ===")
         print("Plants in garden:")
         for plant in self.plants:
-            print(f"- {plant}")
+            print(f"- {plant.get_info()}")
         print(f"Plant added: {len(self.plants)}, "
               f"Total growth: {self.growth_tracker}cm")
         print(f"Plant types: {self.GardenStatus.count_types(self.plants)}")
