@@ -58,17 +58,16 @@ class GardenManager:
                    f"{prize} prize flowers"
         count_types = staticmethod(count_types)
 
+    gardens = []
+
     def __init__(self, onwer: str) -> None:
         self.owner = onwer
         self.plants = []
         self.growth_tracker = 0
-        self.status = self.GardenStatus()
 
-    def create_garden_network(cls, owner_list: list[str]) -> list:
-        managers = []
+    def create_garden_network(cls, owner_list: list[str]) -> None:
         for name in owner_list:
-            managers += [cls(name)]
-        return managers
+            cls.gardens += [cls(name)]
     create_garden_network = classmethod(create_garden_network)
 
     def validate_plant(height: int) -> bool:
@@ -93,15 +92,15 @@ class GardenManager:
             print(f"- {plant}")
         print(f"Plant added: {len(self.plants)}, "
               f"Total growth: {self.growth_tracker}cm")
-        print(f"Plant types: {self.status.count_types(self.plants)}")
-        return self.status.calculate_statistics(self.plants)
+        print(f"Plant types: {self.GardenStatus.count_types(self.plants)}")
+        return self.GardenStatus.calculate_statistics(self.plants)
 
 
 if __name__ == "__main__":
     print("=== Garden Management System Demo ===")
     print()
-    manager = GardenManager.create_garden_network(["Alice", "Bob"])
-    alice_garden = manager[0]
+    GardenManager.create_garden_network(["Alice", "Bob"])
+    alice_garden = GardenManager.gardens[0]
     alice_garden.add_plant(Plant("Oak Tree", 100))
     alice_garden.add_plant(FloweringPlant("Rose", 25, "red"))
     alice_garden.add_plant(PrizeFlower("Sunflower", 50, "yellow", 10))
@@ -114,4 +113,4 @@ if __name__ == "__main__":
     print(f"Height validation test: {GardenManager.validate_plant(5)}")
     print(f"Garden scores - {alice_garden.owner}: "
           f"{alice_score}, Bob: {bob_score}")
-    print(f"Total gardens managed: {len(manager)}")
+    print(f"Total gardens managed: {len(GardenManager.gardens)}")
