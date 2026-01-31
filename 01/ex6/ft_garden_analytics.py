@@ -58,59 +58,63 @@ class GardenManager:
                    f"{prize} prize flowers"
         count_types = staticmethod(count_types)
 
-    gardens = []
-
-    def __init__(self, onwer: str) -> None:
-        self.owner = onwer
-        self.plants = []
+    def __init__(self) -> None:
+        self.gardens = {}
         self.growth_tracker = 0
 
-    def create_garden_network(cls, owner_list: list[str]) -> None:
+    def create_garden_network(cls, owner_list: list[str]) -> 'GardenManager':
+        manager = cls()
         for name in owner_list:
-            cls.gardens += [cls(name)]
+            manager.gardens[name] = []
+        return manager
     create_garden_network = classmethod(create_garden_network)
 
     def validate_plant(height: int) -> bool:
         return height >= 0
     validate_plant = staticmethod(validate_plant)
 
-    def add_plant(self, plant: Plant) -> None:
+    def add_plant(self, owner: str, plant: Plant) -> None:
         if self.validate_plant(plant.height):
-            self.plants += [plant]
-            print(f"Added {plant.name} to {self.owner}'s garden.")
+            self.gardens[owner] += [plant]
+            print(f"Added {plant.name} to {owner}'s garden.")
 
-    def grow_all(self) -> None:
-        print(f"{self.owner} is helping all plants grow...")
-        for plant in self.plants:
+    def grow_all(self, owner: str) -> None:
+        print(f"{owner} is helping all plants grow...")
+        for plant in self.gardens[owner]:
             plant.grow()
             self.growth_tracker += 1
 
-    def get_summary(self) -> int:
-        print(f"=== {self.owner}'s Garden Report ===")
+    def get_summary(self, owner: str) -> int:
+        print(f"=== {owner}'s Garden Report ===")
         print("Plants in garden:")
-        for plant in self.plants:
+        plants = self.gardens[owner]
+        for plant in plants:
             print(f"- {plant.get_info()}")
-        print(f"Plant added: {len(self.plants)}, "
+
+        print(f"Plant added: {len(plants)}, "
               f"Total growth: {self.growth_tracker}cm")
-        print(f"Plant types: {self.GardenStatus.count_types(self.plants)}")
-        return self.GardenStatus.calculate_statistics(self.plants)
+        print(f"Plant types: {self.GardenStatus.count_types(plants)}")
+        return self.GardenStatus.calculate_statistics(plants)
 
 
 if __name__ == "__main__":
     print("=== Garden Management System Demo ===")
     print()
-    GardenManager.create_garden_network(["Alice", "Bob"])
-    alice_garden = GardenManager.gardens[0]
-    alice_garden.add_plant(Plant("Oak Tree", 100))
-    alice_garden.add_plant(FloweringPlant("Rose", 25, "red"))
-    alice_garden.add_plant(PrizeFlower("Sunflower", 50, "yellow", 10))
+    manager = GardenManager.create_garden_network(["Alice", "Bob"])
+    manager.add_plant("Alice", Plant("Oak Tree", 100))
+    manager.add_plant("Alice", FloweringPlant("Rose", 25, "red"))
+    manager.add_plant("Alice", PrizeFlower("Sunflower", 50, "yellow", 10))
     print()
-    alice_garden.grow_all()
+    manager.grow_all("Alice")
     print()
-    alice_score = alice_garden.get_summary()
-    bob_score = 92
+    alice_score = manager.get_summary("Alice")
     print()
-    print(f"Height validation test: {GardenManager.validate_plant(5)}")
-    print(f"Garden scores - {alice_garden.owner}: "
+    manager.add_plant("Bob", Plant("Oak Tree", 52))
+    manager.add_plant("Bob", FloweringPlant("Rose", 25, "red"))
+    print()
+    bob_score = manager.get_summary("Bob")
+    print()
+    print(f"Height validation test: {manager.validate_plant(5)}")
+    print(f"Garden scores - Alice: "
           f"{alice_score}, Bob: {bob_score}")
-    print(f"Total gardens managed: {len(GardenManager.gardens)}")
+    print(f"Total gardens managed: {len(manager.gardens)}")
