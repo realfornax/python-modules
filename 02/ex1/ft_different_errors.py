@@ -15,7 +15,7 @@ def garden_operations():
     try:
         open("missing.txt")
     except FileNotFoundError as e:
-        print(f"Caught ZeroDivisionError: No such file '{e.filename}'")
+        print(f"Caught FileNotFoundError: No such file '{e.filename}'")
     print()
     print("Testing KeyError...")
     try:

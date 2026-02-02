@@ -27,12 +27,12 @@ def test_custom_errors():
     print()
     print("Testing catching all garden errors...")
     try:
-        raise PlantError("The tomato plant is wilting!")
-    except PlantError as e:
+        raise GardenError("The tomato plant is wilting!")
+    except GardenError as e:
         print(f"Caught a garden error: {e}")
     try:
-        raise WaterError("Not enough water in the tank!")
-    except WaterError as e:
+        raise GardenError("Not enough water in the tank!")
+    except GardenError as e:
         print(f"Caught a garden error: {e}")
     print()
     print("All custom error types work correctly!")
