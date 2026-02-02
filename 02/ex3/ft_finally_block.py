@@ -6,10 +6,14 @@ def water_plants(plant_list: list) -> None:
     print("Opening watering system")
     try:
         for plant in plant_list:
-            if plant is None or plant == "":
+            if plant is None:
                 raise WaterError(f"Cannot water {plant} - Invalid plant!")
+            elif plant == "":
+                raise WaterError("Plant name cannot be empty!")
             else:
                 print(f"Watering {plant}")
+    except WaterError as e:
+        print(f"Error: {e}")
     finally:
         print("Closing watering system (cleanup)")
 

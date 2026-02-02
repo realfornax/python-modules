@@ -29,12 +29,12 @@ class GardenManager:
             if plant_name == "":
                 raise PlantError("Plant name cannot be empty!")
             elif plant_name is None:
-                raise PlantError(f"Plant {plant_name} is invalid plant!")
+                raise ValueError(f"Plant {plant_name} is invalid plant!")
             else:
                 plant = Plant(plant_name, water_level, sunlight_hours)
                 self.garden += [plant]
                 print(f"Added {plant.plant_name} successfully")
-        except PlantError as e:
+        except (PlantError, ValueError) as e:
             print(f"Error adding plant: {e}")
 
     def water_plants(self):
