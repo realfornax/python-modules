@@ -11,7 +11,7 @@ def check_temperature(temp_str: str) -> None:
         print(f"Error: '{temp_str}' is not a valid number")
 
 
-def test_temperature_input():
+def test_temperature_input() -> None:
     print("=== Garden Temperature Checker ===")
     print()
     print("Testing temperature: 25")

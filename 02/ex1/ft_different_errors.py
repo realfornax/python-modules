@@ -1,4 +1,4 @@
-def garden_operations():
+def garden_operations() -> None:
     print("Testing ValueError...")
     try:
         int("abc")
@@ -13,7 +13,8 @@ def garden_operations():
     print()
     print("Testing FileNotFoundError...")
     try:
-        open("missing.txt")
+        file = open("missing.txt")
+        file.close()
     except FileNotFoundError as e:
         print(f"Caught FileNotFoundError: No such file '{e.filename}'")
     print()
@@ -33,7 +34,7 @@ def garden_operations():
         print("Caught an error, but program continues!")
 
 
-def test_error_type():
+def test_error_type() -> None:
     print("=== Garden Error Types Demo ===")
     print()
     garden_operations()

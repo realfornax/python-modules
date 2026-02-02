@@ -7,7 +7,7 @@ def check_plant_health(plant_name: str,
     elif water_level > 10:
         raise ValueError(f"Water level {water_level} is too high (max 10)")
     elif water_level < 1:
-        raise ValueError(f"Water level {water_level} is too low (min 2)")
+        raise ValueError(f"Water level {water_level} is too low (min 1)")
     elif sunlight_hours < 2:
         raise ValueError(f"Sunlight hours {sunlight_hours} is too low (min 2)")
     elif sunlight_hours > 12:
@@ -17,7 +17,7 @@ def check_plant_health(plant_name: str,
         print(f"Plant '{plant_name}' is healthy!")
 
 
-def test_plant_checks():
+def test_plant_checks() -> None:
     print("=== Garden Plant Health Checker ===")
     print()
     print("Testing good value...")

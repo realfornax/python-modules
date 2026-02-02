@@ -10,7 +10,7 @@ class WaterError(GardenError):
     pass
 
 
-def test_custom_errors():
+def test_custom_errors() -> None:
     print("=== Custom Garden Errors Demo ===")
     print()
     print("Testing PlantError...")

@@ -76,7 +76,7 @@ class GardenManager:
                 print(f"Error checking {plant.plant_name}: {e}")
 
 
-def test_garden_management():
+def test_garden_management() -> None:
     print("=== Garden Management System ===")
     print()
     print("Adding plant to garden...")
