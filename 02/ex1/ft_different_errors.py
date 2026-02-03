@@ -29,7 +29,8 @@ def garden_operations() -> None:
     try:
         int("abc")
         _ = 1 / 0
-        open("missing.txt")
+        file = open("missing.txt")
+        file.close()
     except (ValueError, ZeroDivisionError, FileNotFoundError):
         print("Caught an error, but program continues!")
 
