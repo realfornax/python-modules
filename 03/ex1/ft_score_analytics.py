@@ -12,9 +12,12 @@ if __name__ == "__main__":
             score_list = []
             arg = 1
             while arg < args:
-                score = int(sys.argv[arg])
-                score_list += [score]
-                arg += 1
+                try:
+                    score = int(sys.argv[arg])
+                    score_list += [score]
+                    arg += 1
+                except ValueError:
+                    raise ValueError(sys.argv[arg])
             print("Proccesed scores:", score_list)
             print("Total Players:", args - 1)
             print("Total score:", sum(score_list))
@@ -23,6 +26,5 @@ if __name__ == "__main__":
             print("Low score:", min(score_list))
             print("score range:", max(score_list) - min(score_list))
         except Exception as e:
-            print(f"Error: {e}")
-        finally:
-            print()
+            print(f"oops, I typed {e} instead of ’1000’")
+        print()

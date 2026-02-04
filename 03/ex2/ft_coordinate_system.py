@@ -1,3 +1,5 @@
+import sys
+
 def coordinate_systen() -> None:
     print("=== Game Coordinate System ===")
     print()
@@ -5,6 +7,9 @@ def coordinate_systen() -> None:
     start = (0, 0, 0)
     print("Position created:", position)
     print(f"Distance between {start} and {position}: ")
+    print()
+    coordinate = "3,4,0".split(",")
+    print("Pasing coordinates:", coordinate)
 
 
 if __name__ == "__main__":
