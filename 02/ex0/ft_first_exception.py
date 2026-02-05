@@ -10,7 +10,7 @@ def check_temperature(temp_str: str) -> int | None:
                              f"for plants (max 40°C)")
         elif temp < 0:
             raise ValueError(f"Error: {temp}°C is too cold "
-                             f"for plants (min 0°C")
+                             f"for plants (min 0°C)")
         print(f"Temperature {temp}°C is perfect for plants!")
         return temp
     except ValueError as e:
