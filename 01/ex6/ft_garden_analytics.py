@@ -34,6 +34,7 @@ class PrizeFlower(FloweringPlant):
 
 class GardenManager:
     class GardenStatus:
+        @staticmethod
         def calculate_statistics(plants: list) -> int:
             score = 0
             for plant in plants:
