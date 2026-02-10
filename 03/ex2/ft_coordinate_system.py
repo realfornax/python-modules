@@ -29,7 +29,7 @@ def coordinate_system() -> None:
             items = good_cord.split(',')
             temp_list = []
             for item in items:
-                temp_list += [int(item)]
+                temp_list.append([int(item)])
             position = tuple(temp_list)
             print("Parsed coordinates:", position)
             distance = calulate_sqrt(start, position)

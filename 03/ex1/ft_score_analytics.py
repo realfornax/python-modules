@@ -14,7 +14,7 @@ if __name__ == "__main__":
             while arg < args:
                 try:
                     score = int(sys.argv[arg])
-                    score_list += [score]
+                    score_list.append(score)
                     arg += 1
                 except ValueError:
                     raise ValueError(sys.argv[arg])

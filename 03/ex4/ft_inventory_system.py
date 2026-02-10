@@ -1,4 +1,4 @@
-import sys
+from sys import argv
 
 
 def ft_find(inventory: dict) -> dict:
@@ -22,11 +22,11 @@ def ft_find(inventory: dict) -> dict:
 def inventory_system() -> None:
     print("=== Inventory System Analysis ===")
     print()
-    if len(sys.argv) == 1:
+    if len(argv) == 1:
         print("Usage: ft_inventory_system.py item(str):quantity(int)")
     else:
         inventory = dict()
-        args = sys.argv[1:]
+        args = argv[1:]
         try:
             for arg in args:
                 key, value = arg.split(':')
@@ -60,7 +60,19 @@ def inventory_system() -> None:
             print("Moderate:", moderate)
             print("Scarce:", scarce)
             print("\n=== Management Suggestions ===")
-            print("Restock needed:")
+            restock = []
+            for key, value in inventory.items():
+                if value == 1 or value == 0:
+                    restock.append(key)
+            print("Restock needed:", restock)
+            print("\n=== Dictionary Properties Demo ===")
+            dict_keys = []
+            dict_values = []
+            for key, value in inventory.items():
+                dict_keys.append(key)
+                dict_values.append(value)
+            print("Dictionary keys:", dict_keys)
+            print("Dictionary keys:", dict_values)
         except Exception as e:
             print("Error:", e)
             print("Usage: ft_inventory_system.py item(str):quantity(int)")
