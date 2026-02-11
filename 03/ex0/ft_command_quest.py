@@ -1,6 +1,7 @@
 import sys
 
-if __name__ == "__main__":
+
+def command_quest() -> None:
     print("=== Command Quest ===")
     args = len(sys.argv)
     if args == 1:
@@ -13,4 +14,7 @@ if __name__ == "__main__":
             print(f"Argument {arg}: {sys.argv[arg]}")
             arg += 1
     print("Total arguments:", args)
-    print()
+
+
+if __name__ == "__main__":
+    command_quest()
