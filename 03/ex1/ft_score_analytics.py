@@ -5,7 +5,8 @@ def score_analytics() -> None:
     print("=== Player Score Analytics ===")
     args = len(sys.argv)
     if args == 1:
-        print("No scores provided")
+        print("No scores provided, "
+              "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
         return
     try:
         score_list = []
@@ -13,7 +14,7 @@ def score_analytics() -> None:
         while arg < args:
             try:
                 score = int(sys.argv[arg])
-                score_list.append(score)
+                score_list += [score]
                 arg += 1
             except ValueError:
                 raise ValueError(sys.argv[arg])
@@ -25,7 +26,7 @@ def score_analytics() -> None:
         print("Low score:", min(score_list))
         print("score range:", max(score_list) - min(score_list))
     except Exception as e:
-        print(f"oops, I typed {e} instead of ’1000’")
+        print(f"Error: {e}")
 
 
 if __name__ == "__main__":

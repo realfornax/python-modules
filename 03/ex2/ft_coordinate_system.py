@@ -13,90 +13,64 @@ def calulate_sqrt(t1: tuple, t2: tuple) -> float:
     return math.sqrt((t1[0] - t2[0])**2 + (t1[1]-t2[1])**2 + (t1[2]-t2[2])**2)
 
 
+def unpacking_demonstration(position: tuple) -> None:
+    x, y, z = position
+    print()
+    print("Unpacking demonstration:")
+    print(f"Player at: x={x}, y={y}, z={z}")
+    print(f"Coordinates: X={x}, Y={y}, Z={z}")
+
+
+def display_results(position: tuple) -> None:
+    start = (0, 0, 0)
+    print("Parsed coordinates:", position)
+    distance = calulate_sqrt(start, position)
+    print(f"Distance between {start} and {position}: {distance:.2f}")
+    unpacking_demonstration(position)
+
+
+def process_input(raw_input: list) -> None:
+    if lstsize(raw_input) == 1:
+        print(f"Parsing coordinates: \"{raw_input[0]}\"")
+        items = raw_input[0].split(',')
+    else:
+        print(f"Parsing coordinates: \"{raw_input}\"")
+        items = raw_input
+    try:
+        temp_list = []
+        for item in items:
+            temp_list += [int(item)]
+        if lstsize(temp_list) != 3:
+            raise ValueError("Expected 3 coordinates (x, y, z)")
+        position = tuple(temp_list)
+        display_results(position)
+    except Exception as e:
+        print(f"Error parsing coordinates: {e}")
+        print(f"Error details - Type: {e.__class__.__name__}, Args: {e.args}")
+
+
 def coordinate_system() -> None:
     print("=== Game Coordinate System ===")
     print()
     start = (0, 0, 0)
-    if lstsize(sys.argv) == 1:
+    args = sys.argv[1:]
+    n_args = lstsize(args)
+    if n_args == 0:
         position = (10, 20, 5)
         print("Position created:", position)
-        distance = calulate_sqrt(start, position)
-        print(f"Distance between {start} and {position}: {distance:.2f}")
+        dist = calulate_sqrt(start, position)
+        print(f"Distance between {start} and {position}: {dist:.2f}")
         print()
-        try:
-            good_cord = "3,4,0"
-            print(f"Parsing coordinates: \"{good_cord}\"")
-            items = good_cord.split(',')
-            temp_list = []
-            for item in items:
-                temp_list.append([int(item)])
-            position = tuple(temp_list)
-            print("Parsed coordinates:", position)
-            distance = calulate_sqrt(start, position)
-            print(f"Distance between {start} and {position}: {distance:.2f}")
-        except Exception as e:
-            print(e)
+        process_input(["3,4,0"])
         print()
-        try:
-            bad_cord = "abc,def,ghi"
-            print(f"Parsing coordinates: \"{bad_cord}\"")
-            items = bad_cord.split(',')
-            temp_list = []
-            for item in items:
-                temp_list += [int(item)]
-            position = tuple(temp_list)
-            print("Parsed coordinates:", position)
-            distance = calulate_sqrt(start, position)
-            print(f"Distance between {start} and {position}: {distance:.2f}")
-        except Exception as e:
-            print("Error parsing coordinates:", e)
-            print("Error details - Type: Value Error, Args:", e.args)
+        process_input(["abc,def,ghi"])
         print()
-        print("Unpacking demonstration:")
-        x, y, z = position
-        print(f"Player at: x={x}, y={y}, z={z}")
-        print(f"Coordinates: X={x}, Y={y}, Z={z}")
-    elif lstsize(sys.argv) == 2:
-        try:
-            arg = sys.argv[1]
-            print(f"Parsing coordinates: \"{arg}\"")
-            items = arg.split(',')
-            temp_list = []
-            for item in items:
-                temp_list += [int(item)]
-            position = tuple(temp_list)
-            print("Parsed coordinates:", position)
-            distance = calulate_sqrt(start, position)
-            print(f"Distance between {start} and {position}: {distance:.2f}")
-            print("Unpacking demonstration:")
-            x, y, z = position
-            print(f"Player at: x={x}, y={y}, z={z}")
-            print(f"Coordinates: X={x}, Y={y}, Z={z}")
-        except Exception as e:
-            print("Error parsing coordinates:", e)
-            print("Error details - Type: Value Error, Args:", e.args)
-    elif lstsize(sys.argv) == 4:
-        try:
-            arg = sys.argv[1:]
-            print(f"Parsing coordinates: \"{arg}\"")
-            temp_list = []
-            for item in arg:
-                temp_list += [int(item)]
-            position = tuple(temp_list)
-            print("Parsed coordinates:", position)
-            distance = calulate_sqrt(start, position)
-            print(f"Distance between {start} and {position}: {distance:.2f}")
-            print()
-            print("Unpacking demonstration:")
-            x, y, z = position
-            print(f"Player at: x={x}, y={y}, z={z}")
-            print(f"Coordinates: X={x}, Y={y}, Z={z}")
-        except Exception as e:
-            print("Error parsing coordinates:", e)
-            print("Error details - Type: Value Error, Args:", e.args)
+    elif n_args == 1:
+        process_input(args)
+    elif n_args == 3:
+        process_input(args)
     else:
         print("Usage: ft_coordinate_system.py x y z")
-    print()
 
 
 if __name__ == "__main__":

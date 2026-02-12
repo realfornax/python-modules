@@ -16,9 +16,12 @@ def achievement_tracker() -> None:
     print("Total unique achievements", len(unique))
 
     common = alice.intersection(bob, charlie)
-    rare = alice.difference(bob, charlie)
+    alice_only = alice.difference(bob, charlie)
+    bob_only = bob.difference(alice, charlie)
+    charlie_only = charlie.difference(alice, bob)
+    rare = alice_only.union(bob_only, charlie_only)
     print(f"\nCommon to all players: {common}")
-    print(f"Rare achievemnts ({len(rare)}): {rare}")
+    print(f"Rare achievemnts (1 player): {rare}")
 
     alice_bob = alice.intersection(bob)
     alice_unique = alice.difference(bob)

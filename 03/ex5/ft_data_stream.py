@@ -3,75 +3,98 @@ from typing import Generator
 
 def stream_generator(n_events: int) -> Generator[str, None, None]:
     players = [
-        "alice", "bob", "charlie", "diana", "eve"
+        {
+            'name': 'alice',
+            "level": 4
+        }, 
+        {
+            'name': 'bob',
+            'level': 7
+        }, 
+        {
+            'name': 'charlie',
+            'level': 10
+        }, 
+        {
+            'name': 'diana',
+            'level': 6
+        }, 
+        {
+            'name': 'eve',
+            'level': 8
+        }
     ]
     actions = [
         "killed monster", "found treasure", "leveled up", "joined guild"
-    ]
-    return (
-        f"Event {i}: Player {players[i % len(players)]} "
-        f"(level {(i * 3) % 20 + 1}) "
-        f"{actions[i % len(actions)]}"
-        for i in range(1, n_events + 1)
-    )
+        ]
+    player_iter = iter(players)
+    action_iter = iter(actions)
+    for i in range(1, n_events + 1):
+        try:
+            player = next(player_iter)
+        except StopIteration:
+            player_iter = iter(players)
+            player = next(player_iter)
+        try:
+            action = next(action_iter)
+        except StopIteration:
+            action_iter = iter(actions)
+            action = next(action_iter)
+        yield (
+            f"Event {i}: Player {player} "
+            f"(level {}) "
+            f"{action}"
+        )
 
 
 def prime_generator(limit: int) -> Generator[int, None, None]:
-    primes = []
     count = 0
-    num = 2
+    number = 2
     while count < limit:
         is_prime = True
-        for i in range(2, num):
-            if num % i == 0:
+        for i in range(2, number):
+            if number % i == 0:
                 is_prime = False
                 break
         if is_prime:
-            primes.append(num)
+            yield number
             count += 1
-        num += 1
-    return (p for p in primes)
+        number += 1
 
 
 def fibonacci_generator(limit: int) -> Generator[int, None, None]:
-    fibs = []
     a, b = 0, 1
     for _ in range(limit):
-        fibs.append(a)
+        yield a
         a, b = b, a + b
-    return (f for f in fibs)
 
 
 def stream_processor(stream: Generator[str, None, None]) -> None:
-    high_lvl = 0
+    high_level = 0
     treasure = 0
-    lvl_up = 0
+    level_up = 0
     i = 0
-
     for event in stream:
         if i < 3:
             print(event)
         elif i == 3:
             print("...")
-
         if "level" in event:
-            parts = event.split("level ")
-            if len(parts) > 1:
-                lvl_str = parts[1].split(")")[0]
-                if int(lvl_str) >= 10:
-                    high_lvl += 1
-
+            event_split = event.split("level ")
+            if len(event_split) > 1:
+                level_str = event_split[1].split(")")[0]
+                if int(level_str) >= 10:
+                    high_level += 1
         if "found treasure" in event:
             treasure += 1
         elif "leveled up" in event:
-            lvl_up += 1
+            level_up += 1
         i += 1
-
     print("\n=== Stream Analytics ===")
     print(f"Total events processed: {i}")
-    print(f"High-level players (10+): {high_lvl}")
+    print(f"High-level players (10+): {high_level}")
     print(f"Treasure events: {treasure}")
-    print(f"Level-up events: {lvl_up}")
+    print(f"Level-up events: {level_up}")
     print("\nMemory usage: Constant (streaming)")
     print("Processing time: Constant")
 
