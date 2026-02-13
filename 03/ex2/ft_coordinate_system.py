@@ -4,7 +4,7 @@ import math
 
 def lstsize(list: list) -> int:
     counter = 0
-    for item in list:
+    for _ in list:
         counter += 1
     return counter
 
