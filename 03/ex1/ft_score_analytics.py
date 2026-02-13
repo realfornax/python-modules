@@ -12,12 +12,9 @@ def score_analytics() -> None:
         score_list = []
         arg = 1
         while arg < args:
-            try:
-                score = int(sys.argv[arg])
-                score_list += [score]
-                arg += 1
-            except ValueError:
-                raise ValueError(sys.argv[arg])
+            score = int(sys.argv[arg])
+            score_list += [score]
+            arg += 1
         print("Proccesed scores:", score_list)
         print("Total Players:", args - 1)
         print("Total score:", sum(score_list))

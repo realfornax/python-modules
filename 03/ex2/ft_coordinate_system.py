@@ -13,20 +13,16 @@ def calulate_sqrt(t1: tuple, t2: tuple) -> float:
     return math.sqrt((t1[0] - t2[0])**2 + (t1[1]-t2[1])**2 + (t1[2]-t2[2])**2)
 
 
-def unpacking_demonstration(position: tuple) -> None:
-    x, y, z = position
-    print()
-    print("Unpacking demonstration:")
-    print(f"Player at: x={x}, y={y}, z={z}")
-    print(f"Coordinates: X={x}, Y={y}, Z={z}")
-
-
 def display_results(position: tuple) -> None:
     start = (0, 0, 0)
     print("Parsed coordinates:", position)
     distance = calulate_sqrt(start, position)
     print(f"Distance between {start} and {position}: {distance:.2f}")
-    unpacking_demonstration(position)
+    x, y, z = position
+    print()
+    print("Unpacking demonstration:")
+    print(f"Player at: x={x}, y={y}, z={z}")
+    print(f"Coordinates: X={x}, Y={y}, Z={z}")
 
 
 def process_input(raw_input: list) -> None:

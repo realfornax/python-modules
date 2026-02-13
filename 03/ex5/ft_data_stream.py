@@ -3,27 +3,8 @@ from typing import Generator
 
 def stream_generator(n_events: int) -> Generator[str, None, None]:
     players = [
-        {
-            'name': 'alice',
-            "level": 4
-        }, 
-        {
-            'name': 'bob',
-            'level': 7
-        }, 
-        {
-            'name': 'charlie',
-            'level': 10
-        }, 
-        {
-            'name': 'diana',
-            'level': 6
-        }, 
-        {
-            'name': 'eve',
-            'level': 8
-        }
-    ]
+        'alice', 'bob', 'charlie', 'diana', 'eve'
+        ]
     actions = [
         "killed monster", "found treasure", "leveled up", "joined guild"
         ]
@@ -40,9 +21,10 @@ def stream_generator(n_events: int) -> Generator[str, None, None]:
         except StopIteration:
             action_iter = iter(actions)
             action = next(action_iter)
+        level = (i * 3) % 20 + 1
         yield (
             f"Event {i}: Player {player} "
-            f"(level {}) "
+            f"(level {level}) "
             f"{action}"
         )
 
@@ -80,11 +62,10 @@ def stream_processor(stream: Generator[str, None, None]) -> None:
         elif i == 3:
             print("...")
         if "level" in event:
-            event_split = event.split("level ")
-            if len(event_split) > 1:
-                level_str = event_split[1].split(")")[0]
-                if int(level_str) >= 10:
+            for level in range(10, 21):
+                if f"(level {level})" in event:
                     high_level += 1
+                    break
         if "found treasure" in event:
             treasure += 1
         elif "leveled up" in event:
@@ -108,8 +89,10 @@ def ft_data_stream():
     stream_processor(my_stream)
 
     print("\n=== Generator Demonstration ===")
-    print("Fibonacci sequence (first 10):", *fibonacci_generator(10))
-    print("Prime numbers (first 5):", *prime_generator(5))
+    print("Fibonacci sequence (first 10): ", end="")
+    print(*fibonacci_generator(10), sep=", ")
+    print("Prime numbers (first 5): ", end="")
+    print(*prime_generator(5), sep=", ")
 
 
 if __name__ == "__main__":
