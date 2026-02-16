@@ -1,16 +1,18 @@
 def ancient_text() -> None:
     print("=== CYBER ARCHIVES - DATA RECOVERY SYSTEM ===\n")
-    print("Accessing Storage Vault: ancient_fragment.txt")
     file = None
     try:
-        file = open('ancient_fragment.txt', 'r')
+        filename = "ancient_fragment.txt"
+        print(f"Accessing Storage Vault: {filename}")
+        file = open(filename, 'r')
         print("Connection established...\n")
         print("RECOVERED DATA:")
-        read = file.read()
-        print(read)
-        file.close()
+        data = file.read()
+        print(data)
     except FileNotFoundError:
         print("ERROR: Storage vault not found.")
+    except PermissionError:
+        print("ERROR: Permission error.")
     except Exception as e:
         print("ERROR:", e)
     finally:

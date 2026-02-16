@@ -13,6 +13,10 @@ def vault_security() -> None:
             print(vault)
             file.write(vault)
             print("\nVault automatically sealed upon completion\n")
+    except FileNotFoundError:
+        print("ERROR: Storage vault not found.")
+    except PermissionError:
+        print("ERROR: Permission error.")
     except Exception as e:
         print("ERROR:", e)
     finally:
