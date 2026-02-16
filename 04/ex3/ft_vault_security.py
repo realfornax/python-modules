@@ -9,13 +9,14 @@ def vault_security() -> None:
             print(content)
         with open('security_protocols.txt', 'w') as file:
             print("\nSECURE PRESERVATION:")
-            vault = "[CLASSIFIED] New security protocols archived\n"
+            vault = "[CLASSIFIED] New security protocols archived"
             print(vault)
             file.write(vault)
-            print("Vault automatically sealed upon completion\n")
+            print("\nVault automatically sealed upon completion\n")
     except Exception as e:
-        print("Error:", e)
-    print("All vault operations completed with maximum security")
+        print("ERROR:", e)
+    finally:
+        print("All vault operations completed with maximum security")
 
 
 if __name__ == "__main__":

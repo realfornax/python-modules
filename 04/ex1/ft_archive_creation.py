@@ -14,10 +14,8 @@ def archive_creation() -> None:
         for line in preservation_data:
             file.write(line)
             print(line, end="")
-    except IOError:
+    except Exception:
         print("ERROR: Storage could not be created.")
-    except Exception as e:
-        print("ERROR:", e)
     finally:
         if file is not None:
             file.close()

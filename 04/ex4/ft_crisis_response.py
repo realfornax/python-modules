@@ -24,7 +24,4 @@ def crisis_response() -> None:
 
 
 if __name__ == "__main__":
-    try:
-        crisis_response()
-    except Exception as e:
-        print("ERROR:", e)
+    crisis_response()
