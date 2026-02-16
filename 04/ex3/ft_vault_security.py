@@ -9,9 +9,9 @@ def vault_security() -> None:
             print(content)
         with open('security_protocols.txt', 'w') as file:
             print("\nSECURE PRESERVATION:")
-            vault = "[CLASSIFIED] New security protocols archived"
-            print(vault)
-            file.write(vault)
+            data = "[CLASSIFIED] New security protocols archived"
+            print(data)
+            file.write(data)
             print("\nVault automatically sealed upon completion\n")
     except FileNotFoundError:
         print("ERROR: Storage vault not found.")

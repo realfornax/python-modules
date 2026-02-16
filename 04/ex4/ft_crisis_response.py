@@ -1,14 +1,14 @@
 def crisis_response() -> None:
     print("=== CYBER ARCHIVES - CRISIS RESPONSE SYSTEM ===\n")
-    files = [
+    file_list = [
         'lost_archive.txt', 'classified_vault.txt', 'standard_archive.txt'
     ]
-    for filename in files:
+    for filename in file_list:
         try:
             with open(filename, 'r') as file:
-                vault = file.read()
+                data = file.read()
                 print(f"ROUTINE ACCESS: Attempting access to '{filename}'...")
-                print(f"SUCCESS: Archive recovered - ``{vault}''")
+                print(f"SUCCESS: Archive recovered - ``{data}''")
                 print("STATUS: Normal operations resumed\n")
         except FileNotFoundError:
             print(f"CRISIS ALERT: Attempting access to '{filename}'...")
