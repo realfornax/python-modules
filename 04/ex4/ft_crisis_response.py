@@ -20,8 +20,7 @@ def crisis_response() -> None:
             print("STATUS: Crisis handled, security maintained\n")
         except Exception as e:
             print("ERROR:", e)
-        finally:
-            print("All crisis scenarios handled successfully. Archives secure")
+    print("All crisis scenarios handled successfully. Archives secure")
 
 
 if __name__ == "__main__":

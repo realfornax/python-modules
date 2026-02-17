@@ -3,24 +3,23 @@ def vault_security() -> None:
     print("\nInitiating secure vault access...")
     try:
         with open('classified_data.txt', 'r') as file:
-            content = file.read()
+            data = file.read()
             print("Vault connection established with failsafe protocols\n")
             print("SECURE EXTRACTION:")
-            print(content)
+            print(data)
         with open('security_protocols.txt', 'w') as file:
             print("\nSECURE PRESERVATION:")
             data = "[CLASSIFIED] New security protocols archived"
             print(data)
             file.write(data)
-            print("\nVault automatically sealed upon completion\n")
+            print("\nVault automatically sealed upon completion")
     except FileNotFoundError:
         print("ERROR: Storage vault not found.")
     except PermissionError:
         print("ERROR: Permission error.")
     except Exception as e:
         print("ERROR:", e)
-    finally:
-        print("All vault operations completed with maximum security")
+    print("\nAll vault operations completed with maximum security")
 
 
 if __name__ == "__main__":
