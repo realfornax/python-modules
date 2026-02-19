@@ -16,10 +16,13 @@ class DataProcessor(ABC):
 
 
 class NumericProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
     def validate(self, data: Any) -> bool:
-        if isinstance(data, list) and data:
+        if data.__class__.__name__ == "list" and data:
             for item in data:
-                if not isinstance(item, (int, float)):
+                if not item.__class__.__name__ == "int":
                     return False
             print("Validation: Numeric data verified")
             return True
@@ -43,14 +46,32 @@ class NumericProcessor(DataProcessor):
 
 
 class TextProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
     def validate(self, data: Any) -> bool:
-        return super().validate(data)
+        if isinstance(data, str):
+            print("Validation: Text data verified")
+            return True
+        return False
 
     def process(self, data: Any) -> str:
-        return super().process(data)
+        try:
+            print(f"Processing data: \"{data}\"")
+            if not self.validate(data):
+                raise ValueError("Invalid text data")
+            text_l = len(data)
+            text_w = len(str(data).split())
+            result = f"Processed text: {text_l} characters, {text_w} words"
+            return self.format_output(result)
+        except Exception as e:
+            return f"ERROR: {e}"
 
 
 class LogProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
     def validate(self, data: Any) -> bool:
         return super().validate(data)
 
@@ -64,6 +85,12 @@ def stream_processor() -> None:
     numeric_list = [1, 2, 3, 4, 5]
     numeric_proc = NumericProcessor()
     output = numeric_proc.process(numeric_list)
+    print(output)
+    print()
+    print("Initializing Text Processor...")
+    text = "Hello Nexus World1"
+    text_proc = TextProcessor()
+    output = text_proc.process(text)
     print(output)
 
 
