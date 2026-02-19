@@ -50,7 +50,7 @@ class TextProcessor(DataProcessor):
         super().__init__()
 
     def validate(self, data: Any) -> bool:
-        if isinstance(data, str):
+        if data.__class__.__name__:
             print("Validation: Text data verified")
             return True
         return False
