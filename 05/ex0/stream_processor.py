@@ -3,6 +3,9 @@ from abc import ABC, abstractmethod
 
 
 class DataProcessor(ABC):
+    def __init__(self) -> None:
+        self.verbose = True
+
     @abstractmethod
     def validate(self, data: Any) -> bool:
         pass
@@ -24,13 +27,15 @@ class NumericProcessor(DataProcessor):
             for item in data:
                 if not item.__class__.__name__ == "int":
                     return False
-            print("Validation: Numeric data verified")
+            if self.verbose:
+                print("Validation: Numeric data verified")
             return True
         return False
 
     def process(self, data: Any) -> str:
         try:
-            print("Processing data:", data)
+            if self.verbose:
+                print(f"Processing data: {data}")
             if not self.validate(data):
                 raise ValueError("Invalid numeric data")
             num_t = len(data)
@@ -50,14 +55,16 @@ class TextProcessor(DataProcessor):
         super().__init__()
 
     def validate(self, data: Any) -> bool:
-        if data.__class__.__name__:
-            print("Validation: Text data verified")
+        if data.__class__.__name__ == "str":
+            if self.verbose:
+                print("Validation: Text data verified")
             return True
         return False
 
     def process(self, data: Any) -> str:
         try:
-            print(f"Processing data: \"{data}\"")
+            if self.verbose:
+                print(f"Processing data: \"{data}\"")
             if not self.validate(data):
                 raise ValueError("Invalid text data")
             text_l = len(data)
@@ -73,10 +80,27 @@ class LogProcessor(DataProcessor):
         super().__init__()
 
     def validate(self, data: Any) -> bool:
-        return super().validate(data)
+        if data.__class__.__name__ == "str":
+            if ":" in data:
+                if self.verbose:
+                    print("Validation: Log entry verified")
+                return True
+        return False
 
     def process(self, data: Any) -> str:
-        return super().process(data)
+        try:
+            if self.verbose:
+                print(f"Processing data: \"{data}\"")
+            if not self.validate(data):
+                raise ValueError("Invalid log data")
+            split = str(data).split(':')
+            level = split[0].strip()
+            message = split[1].strip()
+            code = "ALERT" if level == "ERROR" else level
+            result = f"[{code}]: {level} level detected: {message}"
+            return self.format_output(result)
+        except Exception as e:
+            return f"ERROR: {e}"
 
 
 def stream_processor() -> None:
@@ -92,6 +116,28 @@ def stream_processor() -> None:
     text_proc = TextProcessor()
     output = text_proc.process(text)
     print(output)
+    print()
+    print("Initializing Log Processor...")
+    log = "ERROR: Connection timeout"
+    log_proc = LogProcessor()
+    output = log_proc.process(log)
+    print(output)
+    print()
+    print("=== Polymorphic Processing Demo ===")
+    print("Processing multiple data types through same interface...")
+    tasks = [
+        (NumericProcessor(), [1, 2, 3]),
+        (TextProcessor(), "Hello Nexus!"),
+        (LogProcessor(), "INFO: System ready")
+    ]
+    counter = 1
+    for processor, data in tasks:
+        processor.verbose = False
+        output = processor.process(data)
+        clean = output.replace("Output: ", "")
+        print(f"Result {counter}: {clean}")
+        counter += 1
+    print("\nFoundation systems online. Nexus ready for advanced streams.")
 
 
 if __name__ == "__main__":
