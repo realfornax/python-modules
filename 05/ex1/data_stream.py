@@ -115,7 +115,7 @@ class EventStream(DataStream):
 class StreamProcessor:
     def __init__(self) -> None:
         self.processors = {
-            'sensor': SensorStream("SENSOR_001"), 
+            'sensor': SensorStream("SENSOR_001"),
             'transaction': TransactionStream("TRANS_001"),
             'event': EventStream("EVENT_001")
         }
