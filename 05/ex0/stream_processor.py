@@ -23,6 +23,10 @@ class NumericProcessor(DataProcessor):
         super().__init__()
 
     def validate(self, data: Any) -> bool:
+        if data.__class__.__name__ == "int":
+            if self.verbose:
+                print("Validation: Numeric data verified")
+            return True
         if data.__class__.__name__ == "list" and data:
             for item in data:
                 if not item.__class__.__name__ == "int":
@@ -38,6 +42,12 @@ class NumericProcessor(DataProcessor):
                 print(f"Processing data: {data}")
             if not self.validate(data):
                 raise ValueError("Invalid numeric data")
+            if data.__class__.__name__ == "int":
+                result = (
+                    f"Processed 1 numeric values, "
+                    f"sum={data}, avg={data}"
+                )
+                return self.format_output(result)
             num_t = len(data)
             num_s = sum(data)
             num_a = num_s / num_t
@@ -106,7 +116,7 @@ class LogProcessor(DataProcessor):
 def stream_processor() -> None:
     print("=== CODE NEXUS - DATA PROCESSOR FOUNDATION ===\n")
     print("Initializing Numeric Processor...")
-    numeric_list = [1, 2, 3, 4, 5]
+    numeric_list = 6
     numeric_proc = NumericProcessor()
     output = numeric_proc.process(numeric_list)
     print(output)
