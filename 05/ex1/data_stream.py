@@ -7,8 +7,6 @@ class DataStream(ABC):
         self.stream_id = stream_id
         self.stream_type = None
         self.stream_name = None
-        self.total_batches = 0
-        self.total_items = 0
 
     @abstractmethod
     def process_batch(self, data_batch: List[Any]) -> str:
@@ -27,9 +25,7 @@ class DataStream(ABC):
 
     def get_stats(self) -> Dict[str, Union[str, int, float]]:
         return {
-            "stream_id": self.stream_id,
-            "total_batches": self.total_batches,
-            "total_items": self.total_items
+            "stream_id": self.stream_id
         }
 
 
@@ -54,8 +50,6 @@ class SensorStream(DataStream):
         except Exception as e:
             print("ERROR:", e)
         avg = sum(data) / len(data) if data else 0.0
-        self.total_batches += 1
-        self.total_items += items
         return (
             f"Sensor analysis: {items} "
             f"readings proccessed, avg temp: {avg:.1f}°C"
@@ -85,8 +79,6 @@ class TransactionStream(DataStream):
                     op += 1
         except Exception as e:
             print("ERROR:", e)
-        self.total_batches += 1
-        self.total_items += op
         return (
             f"Transaction analysis: {op} operations, net flow: {net:+} units"
         )
@@ -110,8 +102,6 @@ class EventStream(DataStream):
                     error_no += 1
         except Exception as e:
             print("ERROR:", e)
-        self.total_batches += 1
-        self.total_items += events
         return (
             f"Event analytics: {events} events, {error_no} error detected"
         )
@@ -119,9 +109,11 @@ class EventStream(DataStream):
 
 class StreamProcessor:
     def __init__(self) -> None:
-        self.processed_count = 0
-        # self.processors = {
-        #     'sensor': SensorStream(), ...}
+        self.processors = {
+            'sensor': SensorStream(), 
+            'transaction': TransactionStream(),
+            'event': EventStream()
+        }
 
     def process_stream(self, stream: DataStream,
                        data_batch: List[Any]) -> None:
@@ -130,7 +122,6 @@ class StreamProcessor:
         print(f"Processing {stream.stream_name} batch: {batch_output}")
         result = stream.process_batch(data_batch)
         print(result)
-        self.processed_count += 1
 
 
 def data_stream() -> None:
