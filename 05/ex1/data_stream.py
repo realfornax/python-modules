@@ -124,7 +124,8 @@ class StreamProcessor:
         stream_key = "event"
         for item in data_batch:
             if isinstance(item, str):
-                if "temp:" in item:
+                if "temp:" in item or "humidity:" in item or \
+                   "pressure:" in item:
                     stream_key = "sensor"
                     break
                 elif "buy:" in item or "sell:" in item:
