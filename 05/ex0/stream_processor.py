@@ -116,7 +116,7 @@ class LogProcessor(DataProcessor):
 def stream_processor() -> None:
     print("=== CODE NEXUS - DATA PROCESSOR FOUNDATION ===\n")
     print("Initializing Numeric Processor...")
-    numeric_list = 6
+    numeric_list = [1, 2, 3, 4, 8]
     numeric_proc = NumericProcessor()
     output = numeric_proc.process(numeric_list)
     print(output)

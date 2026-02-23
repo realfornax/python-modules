@@ -1,4 +1,3 @@
-import collections
 from typing import Any, List, Union, Protocol
 from abc import ABC, abstractmethod
 
@@ -23,6 +22,8 @@ class ProcessingPipeline(ABC):
 
 class InputStage:
     def process(self, data: Any) -> Any:
+        if data is None:
+            return data
         if isinstance(data, dict):
             format = str(data).replace("'", '"')
             print(f"Input: {format}")
@@ -35,6 +36,8 @@ class InputStage:
 
 class TransformStage:
     def process(self, data: Any) -> Any:
+        if data is None:
+            raise ValueError("Invalid data format")
         if isinstance(data, dict):
             enriched = {}
             for k, v in data.items():
@@ -56,16 +59,16 @@ class OutputStage:
     def process(self, data: Any) -> Any:
         if isinstance(data, dict):
             print(f"Output: Processed temperature reading: "
-                  f"{data['value']}°{data['unit']} (Normal range)")
+                  f"{data['value']}°{data['unit']} (Normal range)\n")
         elif isinstance(data, list):
             actions = 0
             for x in data:
                 if x == "action":
                     actions += 1
             print(f"Output: User activity logged: "
-                  f"{actions} actions processed")
+                  f"{actions} actions processed\n")
         else:
-            print("Output: Stream summary: 5 readings, avg: 22.1°C")
+            print("Output: Stream summary: 5 readings, avg: 22.1°C\n")
         return data
 
 
@@ -74,13 +77,14 @@ class JSONAdapter(ProcessingPipeline):
         super().__init__(pipeline_id)
 
     def process(self, data: Any) -> Union[str, Any]:
-        print("Processing JSON data through pipeline...")
+        if data is not None:
+            print("Processing JSON data through pipeline...")
         try:
             for stage in self.stages:
                 data = stage.process(data)
             return data
         except Exception as e:
-            print(f"Error: {e}")
+            raise e
 
 
 class CSVAdapter(ProcessingPipeline):
@@ -113,7 +117,7 @@ class StreamAdapter(ProcessingPipeline):
 
 class NexusManager:
     def __init__(self) -> None:
-        self.pipelines = collections.deque()
+        self.pipelines = []
         self.stages = [InputStage(), TransformStage(), OutputStage()]
 
     def register_pipeline(self, pipleline: ProcessingPipeline) -> None:
@@ -155,8 +159,10 @@ def nexus_pipeline() -> None:
     print("=== Error Recovery Test ===")
     print("Simulating pipeline failure...")
     try:
-        raise ValueError("Invalid data format")
-    except ValueError as e:
+        fail_pipe = JSONAdapter("FAIL")
+        manager.register_pipeline(fail_pipe)
+        fail_pipe.process(None)
+    except Exception as e:
         print(f"Error detected in Stage 2: {e}")
         print("Recovery initiated: Switching to backup processor")
         print("Recovery successful: Pipeline restored, processing resumed")
