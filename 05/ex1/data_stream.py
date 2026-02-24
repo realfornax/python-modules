@@ -7,7 +7,7 @@ class DataStream(ABC):
         self.stream_id = stream_id
         self.stream_type = None
         self.stream_name = None
-        self.total_items = 0
+        self.total_batches = 0
 
     @abstractmethod
     def process_batch(self, data_batch: List[Any]) -> str:
@@ -27,7 +27,7 @@ class DataStream(ABC):
     def get_stats(self) -> Dict[str, Union[str, int, float]]:
         return {
             "stream_id": self.stream_id,
-            "total_items": self.total_items
+            "total_batches": self.total_batches
         }
 
 
@@ -36,27 +36,45 @@ class SensorStream(DataStream):
         super().__init__(stream_id)
         self.stream_type = "Environmental Data"
         self.stream_name = "sensor"
+        self.critical_alerts = 0
 
     def process_batch(self, data_batch: List[Any]) -> str:
         if not data_batch:
             return f"{self.stream_id}: 0 readings processed"
-        filter_data = self.filter_data(data_batch)
-        items = len(filter_data)
-        temp_data = self.filter_data(filter_data, criteria="temp:")
+        valid_data = self.filter_data(data_batch)
+        self.total_batches += len(valid_data)
         data = []
         try:
-            for item in temp_data:
-                if isinstance(item, str) and item.startswith("temp:"):
-                    value = float(item.split(":")[1])
-                    data.append(value)
+            parsed = [
+                item.split(":")
+                for item in valid_data
+                if isinstance(item, str) and ":" in item
+                ]
+            data = [
+                float(val)
+                for key, val in parsed
+                if key == "temp"
+                ]
+            all_vals = [
+                float(val)
+                for _, val in parsed
+                ]
+            critical = [
+                v for v in all_vals if v > 50
+            ]
+            self.critical_alerts += len(critical)
         except Exception as e:
-            print("ERROR:", e)
+            print(f"ERROR processing sensor data: {e}")
         avg = sum(data) / len(data) if data else 0.0
-        self.total_items += items
         return (
-            f"Sensor analysis: {items} "
+            f"Sensor analysis: {len(valid_data)} "
             f"readings proccessed, avg temp: {avg:.1f}°C"
         )
+
+    def get_stats(self) -> Dict[str, Union[str, int, float]]:
+        stats = super().get_stats()
+        stats["critical_alerts"] = self.critical_alerts
+        return stats
 
 
 class TransactionStream(DataStream):
@@ -64,28 +82,40 @@ class TransactionStream(DataStream):
         super().__init__(stream_id)
         self.stream_type = "Financial Data"
         self.stream_name = "transaction"
+        self.large_transactions = 0
 
     def process_batch(self, data_batch: List[Any]) -> str:
         if not data_batch:
             return f"{self.stream_id}: 0 operations"
         valid_data = self.filter_data(data_batch)
-        op = 0
+        self.total_batches += len(valid_data)
         net = 0
         try:
-            for item in valid_data:
-                if isinstance(item, str):
-                    action, value = item.split(":")
-                    if action == "sell":
-                        net -= int(value)
-                    else:
-                        net += int(value)
-                    op += 1
+            parsed = [
+                item.split(":")
+                for item in valid_data
+                if isinstance(item, str) and ":" in item]
+            net = sum([
+                int(value)
+                if action != "sell"
+                else -int(value)
+                for action, value in parsed])
+            large = [
+                int(value)
+                for _, value in parsed
+                if int(value) > 100]
+            self.large_transactions += len(large)
         except Exception as e:
-            print("ERROR:", e)
-        self.total_items += op
+            print(f"ERROR processing transaction data: {e}")
         return (
-            f"Transaction analysis: {op} operations, net flow: {net:+} units"
+            f"Transaction analysis: {len(valid_data)} operations, "
+            f"net flow: {net:+} units"
         )
+
+    def get_stats(self) -> Dict[str, Union[str, int, float]]:
+        stats = super().get_stats()
+        stats["large_transactions"] = self.large_transactions
+        return stats
 
 
 class EventStream(DataStream):
@@ -93,23 +123,29 @@ class EventStream(DataStream):
         super().__init__(stream_id)
         self.stream_type = "System Events"
         self.stream_name = "event"
+        self.error_events = 0
 
     def process_batch(self, data_batch: List[Any]) -> str:
         if not data_batch:
             return f"{self.stream_id}: 0 events, 0 error detected"
         valid_data = self.filter_data(data_batch)
-        error_no = 0
-        events = len(data_batch)
+        self.total_batches += len(valid_data)
         try:
-            for item in valid_data:
-                if str(item) == "error":
-                    error_no += 1
+            errors = [
+                item for item in valid_data
+                if str(item) == "error"]
+            self.error_events += len(errors)
         except Exception as e:
-            print("ERROR:", e)
-        self.total_items += events
+            print(f"ERROR processing event data: {e}")
         return (
-            f"Event analytics: {events} events, {error_no} error detected"
+            f"Event analysis: {len(valid_data)} events, "
+            f"{self.error_events} error detected"
         )
+
+    def get_stats(self) -> Dict[str, Union[str, int, float]]:
+        stats = super().get_stats()
+        stats["error_events"] = self.error_events
+        return stats
 
 
 class StreamProcessor:
@@ -162,12 +198,16 @@ def data_stream() -> None:
     print("Processing mixed stream types through unified interface...")
     print()
     print("Batch 1 Results:")
-    print(f"- Sensor data: {s_stats['total_items']} reading processed")
-    print(f"- Transcation data: {t_stats['total_items']} operation processed")
-    print(f"- Event data: {e_stats['total_items']} events processed")
+    print(f"- Sensor data: {s_stats['total_batches']} reading processed")
+    print(f"- Transcation data: "
+          f"{t_stats['total_batches']} operation processed")
+    print(f"- Event data: {e_stats['total_batches']} events processed")
     print()
     print("Stream filtering active: High-priority data only")
-    print("Filtered results: 2 critical sensor alerts, 1 large transaction")
+    critical = s_stats['critical_alerts']
+    large = t_stats['large_transactions']
+    print(f"Filtered results: {critical} critical sensor alerts, "
+          f"{large} large transaction")
     print()
     print("All streams processed successfully. Nexus throughput optimal.")
 

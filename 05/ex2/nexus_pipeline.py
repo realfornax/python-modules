@@ -21,12 +21,14 @@ class ProcessingPipeline(ABC):
 
 
 class InputStage:
+    description = "Input validation and parsing"
+
     def process(self, data: Any) -> Any:
         if data is None:
             return data
         if isinstance(data, dict):
-            format = str(data).replace("'", '"')
-            print(f"Input: {format}")
+            format_str = str(data).replace("'", '"')
+            print(f"Input: {format_str}")
         elif isinstance(data, str) and "," in data:
             print(f'Input: "{data}"')
         else:
@@ -35,19 +37,17 @@ class InputStage:
 
 
 class TransformStage:
+    description = "Data transformation and enrichment"
+
     def process(self, data: Any) -> Any:
         if data is None:
             raise ValueError("Invalid data format")
         if isinstance(data, dict):
-            enriched = {}
-            for k, v in data.items():
-                enriched[k] = str(v)
+            enriched = {k: str(v) for k, v in data.items()}
             print("Transform: Enriched with metadata and validation")
-            return data
+            return enriched
         elif isinstance(data, str) and "," in data:
-            parsed = []
-            for col in data.split(","):
-                parsed.append(col.strip())
+            parsed = [col.strip() for col in data.split(",")]
             print("Transform: Parsed and structured data")
             return parsed
         else:
@@ -56,15 +56,14 @@ class TransformStage:
 
 
 class OutputStage:
+    description = "Output formatting and delivery"
+
     def process(self, data: Any) -> Any:
         if isinstance(data, dict):
             print(f"Output: Processed temperature reading: "
                   f"{data['value']}°{data['unit']} (Normal range)\n")
         elif isinstance(data, list):
-            actions = 0
-            for x in data:
-                if x == "action":
-                    actions += 1
+            actions = len([x for x in data if x == "action"])
             print(f"Output: User activity logged: "
                   f"{actions} actions processed\n")
         else:
@@ -79,12 +78,12 @@ class JSONAdapter(ProcessingPipeline):
     def process(self, data: Any) -> Union[str, Any]:
         if data is not None:
             print("Processing JSON data through pipeline...")
-        try:
-            for stage in self.stages:
-                data = stage.process(data)
-            return data
-        except Exception as e:
-            raise e
+        for i in range(len(self.stages)):
+            try:
+                data = self.stages[i].process(data)
+            except Exception as e:
+                raise ValueError(f"Stage {i + 1}: {e}")
+        return data
 
 
 class CSVAdapter(ProcessingPipeline):
@@ -93,12 +92,12 @@ class CSVAdapter(ProcessingPipeline):
 
     def process(self, data: Any) -> Union[str, Any]:
         print("Processing CSV data through pipeline...")
-        try:
-            for stage in self.stages:
-                data = stage.process(data)
-            return data
-        except Exception as e:
-            print(f"Error: {e}")
+        for i in range(len(self.stages)):
+            try:
+                data = self.stages[i].process(data)
+            except Exception as e:
+                print(f"Error in Stage {i + 1}: {e}")
+        return data
 
 
 class StreamAdapter(ProcessingPipeline):
@@ -107,12 +106,12 @@ class StreamAdapter(ProcessingPipeline):
 
     def process(self, data: Any) -> Union[str, Any]:
         print("Processing Stream data through pipeline...")
-        try:
-            for stage in self.stages:
-                data = stage.process(data)
-            return data
-        except Exception as e:
-            print(f"Error: {e}")
+        for i in range(len(self.stages)):
+            try:
+                data = self.stages[i].process(data)
+            except Exception as e:
+                print(f"Error in Stage {i + 1}: {e}")
+        return data
 
 
 class NexusManager:
@@ -120,51 +119,79 @@ class NexusManager:
         self.pipelines = []
         self.stages = [InputStage(), TransformStage(), OutputStage()]
 
-    def register_pipeline(self, pipleline: ProcessingPipeline) -> None:
+    def register_pipeline(self, pipeline: ProcessingPipeline) -> None:
         for stage in self.stages:
-            pipleline.add_stage(stage)
-        self.pipelines.append(pipleline)
+            pipeline.add_stage(stage)
+        self.pipelines.append(pipeline)
 
     def process_all(self, data_payloads: List[Any]) -> None:
-        pipelines = list(self.pipelines)
         for i in range(len(data_payloads)):
-            pipelines[i].process(data_payloads[i])
+            self.pipelines[i].process(data_payloads[i])
+
+
+class ChainAdapter(ProcessingPipeline):
+    def __init__(self, pipeline_id: str) -> None:
+        super().__init__(pipeline_id)
+
+    def process(self, data: Any) -> Union[str, Any]:
+        return data
 
 
 def nexus_pipeline() -> None:
     print("=== CODE NEXUS - ENTERPRISE PIPELINE SYSTEM ===\n")
     manager = NexusManager()
+
     print("Initializing Nexus Manager...")
     print("Pipeline capacity: 1000 streams/second\n")
     print("Creating Data Processing Pipeline...")
-    print("Stage 1: Input validation and parsing")
-    print("Stage 2: Data transformation and enrichment")
-    print("Stage 3: Output formatting and delivery\n")
+
+    for i in range(len(manager.stages)):
+        print(f"Stage {i+1}: {manager.stages[i].description}")
+    print()
+
     print("=== Multi-Format Data Processing ===\n")
+
+    adapters = [JSONAdapter("PL_JSON"),
+                CSVAdapter("PL_CSV"),
+                StreamAdapter("PL_STREAM")]
+    for adapter in adapters:
+        manager.register_pipeline(adapter)
+
     data_list = [
         {"sensor": "temp", "value": 23.5, "unit": "C"},
         "user,action,timestamp",
         "Real-time sensor stream"
     ]
-    manager.register_pipeline(JSONAdapter("PL_JSON"))
-    manager.register_pipeline(CSVAdapter("PL_CSV"))
-    manager.register_pipeline(StreamAdapter("PL_STREAM"))
+
     manager.process_all(data_list)
-    print("\n=== Pipeline Chaining Demo ===\n")
-    print("Pipeline A -> Pipeline B -> Pipeline C")
+
+    print("=== Pipeline Chaining Demo ===")
+    chain_pipes = [
+        ChainAdapter("Pipeline A"),
+        ChainAdapter("Pipeline B"),
+        ChainAdapter("Pipeline C")]
+    chain_data = "100 records"
+    for pipe in chain_pipes:
+        chain_data = pipe.process(chain_data)
+    chain_names = " -> ".join([p.pipeline_id for p in chain_pipes])
+    print(chain_names)
     print("Data flow: Raw -> Processed -> Analyzed -> Stored\n")
-    print("Chain result: 100 records processed through 3-stage pipeline")
+    print(f"Chain result: {chain_data} processed through "
+          f"{len(chain_pipes)}-stage pipeline")
     print("Performance: 95% efficiency, 0.2s total processing time\n")
 
     print("=== Error Recovery Test ===")
     print("Simulating pipeline failure...")
+    fail_pipe = JSONAdapter("FAIL")
+    manager.register_pipeline(fail_pipe)
     try:
-        fail_pipe = JSONAdapter("FAIL")
-        manager.register_pipeline(fail_pipe)
         fail_pipe.process(None)
     except Exception as e:
-        print(f"Error detected in Stage 2: {e}")
-        print("Recovery initiated: Switching to backup processor")
+        print(f"Error detected in {e}")
+        print("Recovery initiated: Switching to "
+              "backup processor and fallback data...")
+        backup_data = {"sensor": "backup_temp", "value": 20.0, "unit": "C"}
+        fail_pipe.process(backup_data)
         print("Recovery successful: Pipeline restored, processing resumed")
 
     print("\nNexus Integration complete. All systems operational.")
