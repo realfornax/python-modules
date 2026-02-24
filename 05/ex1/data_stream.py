@@ -5,8 +5,8 @@ from abc import ABC, abstractmethod
 class DataStream(ABC):
     def __init__(self, stream_id: str) -> None:
         self.stream_id = stream_id
-        self.stream_type = None
-        self.stream_name = None
+        self.stream_type = ""
+        self.stream_name = ""
         self.total_batches = 0
 
     @abstractmethod
@@ -45,22 +45,22 @@ class SensorStream(DataStream):
         self.total_batches += len(valid_data)
         data = []
         try:
-            parsed = [
+            parse = [
                 item.split(":")
                 for item in valid_data
                 if isinstance(item, str) and ":" in item
                 ]
             data = [
                 float(val)
-                for key, val in parsed
+                for key, val in parse
                 if key == "temp"
                 ]
-            all_vals = [
+            value = [
                 float(val)
-                for _, val in parsed
+                for _, val in parse
                 ]
             critical = [
-                v for v in all_vals if v > 50
+                v for v in value if v > 50
             ]
             self.critical_alerts += len(critical)
         except Exception as e:
@@ -156,26 +156,34 @@ class StreamProcessor:
             'event': EventStream("EVENT_001")
         }
 
-    def process_stream(self, data_batch: List[Any]) -> None:
-        stream_key = "event"
+    def process_stream(self, data_batch: List[Any],
+                       display: bool = True) -> None:
+        mix: Dict[str, List[Any]] = {
+            "sensor": [], "transaction": [], "event": []}
         for item in data_batch:
             if isinstance(item, str):
                 if "temp:" in item or "humidity:" in item or \
                    "pressure:" in item:
-                    stream_key = "sensor"
-                    break
+                    mix['sensor'].append(item)
                 elif "buy:" in item or "sell:" in item:
-                    stream_key = "transaction"
-                    break
+                    mix['transaction'].append(item)
                 else:
-                    stream_key = "event"
-                    break
-        stream = self.processors[stream_key]
-        print(f"Stream ID: {stream.stream_id}, Type: {stream.stream_type}")
-        batch_output = str(data_batch).replace("'", "")
-        print(f"Processing {stream.stream_name} batch: {batch_output}")
-        result = stream.process_batch(data_batch)
-        print(result)
+                    mix['event'].append(item)
+            else:
+                mix['event'].append(item)
+        for key, batch in mix.items():
+            if not batch:
+                continue
+            stream = self.processors[key]
+            if display:
+                print(f"Stream ID: {stream.stream_id},"
+                      f"Type: {stream.stream_type}")
+                output = str(batch).replace("'", "")
+                print(f"Processing {stream.stream_name} batch: {output}")
+                result = stream.process_batch(batch)
+                print(result)
+            else:
+                stream.process_batch(batch)
 
 
 def data_stream() -> None:
@@ -191,11 +199,18 @@ def data_stream() -> None:
     print("Initializing Event Stream...")
     stream.process_stream(["login", "error", "buy"])
     print()
-    s_stats = stream.processors['sensor'].get_stats()
-    t_stats = stream.processors['transaction'].get_stats()
-    e_stats = stream.processors['event'].get_stats()
     print("=== Polymorphic Stream Processing ===")
     print("Processing mixed stream types through unified interface...")
+    mixed_stream = StreamProcessor()
+    mixed_batch = [
+        "temp:55.5", "temp:60.0",
+        "buy:150", "sell:50", "buy:20", "sell:10",
+        "error", "login", "logout"
+    ]
+    mixed_stream.process_stream(mixed_batch, display=False)
+    s_stats = mixed_stream.processors['sensor'].get_stats()
+    t_stats = mixed_stream.processors['transaction'].get_stats()
+    e_stats = mixed_stream.processors['event'].get_stats()
     print()
     print("Batch 1 Results:")
     print(f"- Sensor data: {s_stats['total_batches']} reading processed")

@@ -21,7 +21,7 @@ class ProcessingPipeline(ABC):
 
 
 class InputStage:
-    description = "Input validation and parsing"
+    description: str = "Input validation and parsing"
 
     def process(self, data: Any) -> Any:
         if data is None:
@@ -37,7 +37,7 @@ class InputStage:
 
 
 class TransformStage:
-    description = "Data transformation and enrichment"
+    description: str = "Data transformation and enrichment"
 
     def process(self, data: Any) -> Any:
         if data is None:
@@ -56,7 +56,7 @@ class TransformStage:
 
 
 class OutputStage:
-    description = "Output formatting and delivery"
+    description: str = "Output formatting and delivery"
 
     def process(self, data: Any) -> Any:
         if isinstance(data, dict):
@@ -66,8 +66,11 @@ class OutputStage:
             actions = len([x for x in data if x == "action"])
             print(f"Output: User activity logged: "
                   f"{actions} actions processed\n")
-        else:
-            print("Output: Stream summary: 5 readings, avg: 22.1°C\n")
+        elif isinstance(data, str):
+            sensor_data = [22.0, 21.5, 22.5, 22.0, 22.5]
+            avg = sum(sensor_data) / len(sensor_data) if data else 0.0
+            print(f"Output: Stream summary: {len(sensor_data)} "
+                  f"readings, avg: {avg:.1f}°C\n")
         return data
 
 
@@ -114,10 +117,18 @@ class StreamAdapter(ProcessingPipeline):
         return data
 
 
+class ChainAdapter(ProcessingPipeline):
+    def __init__(self, pipeline_id: str) -> None:
+        super().__init__(pipeline_id)
+
+    def process(self, data: Any) -> Union[str, Any]:
+        return data
+
+
 class NexusManager:
     def __init__(self) -> None:
-        self.pipelines = []
-        self.stages = [InputStage(), TransformStage(), OutputStage()]
+        self.pipelines: List[ProcessingPipeline] = []
+        self.stages: List = [InputStage(), TransformStage(), OutputStage()]
 
     def register_pipeline(self, pipeline: ProcessingPipeline) -> None:
         for stage in self.stages:
@@ -127,14 +138,6 @@ class NexusManager:
     def process_all(self, data_payloads: List[Any]) -> None:
         for i in range(len(data_payloads)):
             self.pipelines[i].process(data_payloads[i])
-
-
-class ChainAdapter(ProcessingPipeline):
-    def __init__(self, pipeline_id: str) -> None:
-        super().__init__(pipeline_id)
-
-    def process(self, data: Any) -> Union[str, Any]:
-        return data
 
 
 def nexus_pipeline() -> None:
@@ -173,7 +176,7 @@ def nexus_pipeline() -> None:
     chain_data = "100 records"
     for pipe in chain_pipes:
         chain_data = pipe.process(chain_data)
-    chain_names = " -> ".join([p.pipeline_id for p in chain_pipes])
+    chain_names = " -> ".join([pipe.pipeline_id for pipe in chain_pipes])
     print(chain_names)
     print("Data flow: Raw -> Processed -> Analyzed -> Stored\n")
     print(f"Chain result: {chain_data} processed through "

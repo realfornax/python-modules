@@ -1,9 +1,10 @@
-from typing import Any
+from typing import Any, List, Dict, Union, Optional
 from abc import ABC, abstractmethod
 
 
 class DataProcessor(ABC):
-    def __init__(self) -> None:
+    def __init__(self, processor_id: Optional[Dict[str, int]] = None) -> None:
+        self.processor_id = processor_id
         self.verbose = True
 
     @abstractmethod
@@ -48,12 +49,14 @@ class NumericProcessor(DataProcessor):
                     f"sum={data}, avg={data}"
                 )
                 return self.format_output(result)
-            num_t = len(data)
-            num_s = sum(data)
-            num_a = num_s / num_t
+            r_dict: Dict = {
+                "val": len(data),
+                "sum": sum(data),
+                "avg": sum(data) / len(data)
+            }
             result = (
-                f"Processed {num_t} numeric values, "
-                f"sum={num_s}, avg={num_a}"
+                f"Processed {r_dict['val']} numeric values, "
+                f"sum={r_dict['sum']}, avg={r_dict['avg']}"
             )
             return self.format_output(result)
         except Exception as e:
@@ -113,16 +116,16 @@ class LogProcessor(DataProcessor):
             return f"ERROR: {e}"
 
 
-def stream_processor() -> None:
+def stream_processor() -> Union[bool, None]:
     print("=== CODE NEXUS - DATA PROCESSOR FOUNDATION ===\n")
     print("Initializing Numeric Processor...")
-    numeric_list = [1, 2, 3, 4, 8]
+    numeric_list = [1, 2, 3, 4, 5]
     numeric_proc = NumericProcessor()
     output = numeric_proc.process(numeric_list)
     print(output)
     print()
     print("Initializing Text Processor...")
-    text = "Hello Nexus World1"
+    text = "Hello Nexus World"
     text_proc = TextProcessor()
     output = text_proc.process(text)
     print(output)
@@ -135,7 +138,7 @@ def stream_processor() -> None:
     print()
     print("=== Polymorphic Processing Demo ===")
     print("Processing multiple data types through same interface...")
-    tasks = [
+    tasks: List = [
         (NumericProcessor(), [1, 2, 3]),
         (TextProcessor(), "Hello Nexus!"),
         (LogProcessor(), "INFO: System ready")
@@ -148,6 +151,7 @@ def stream_processor() -> None:
         print(f"Result {counter}: {clean}")
         counter += 1
     print("\nFoundation systems online. Nexus ready for advanced streams.")
+    return True
 
 
 if __name__ == "__main__":
