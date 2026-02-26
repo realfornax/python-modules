@@ -1,4 +1,5 @@
 import alchemy
+import alchemy.elements
 
 
 def sacred_scroll() -> None:

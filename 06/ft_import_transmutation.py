@@ -10,13 +10,13 @@ def import_transmutation() -> None:
     print(f"create_water(): {water}")
     print("\nMethod 3 - Aliased import:")
     from alchemy.potions import healing_potion as heal
-    healing = heal(fire, water)
+    healing = heal()
     print(f"heal(): {healing}")
     from alchemy.potions import strength_potion
     from alchemy.elements import create_earth, create_fire
     earth = create_earth()
     fire = create_fire()
-    potion = strength_potion(earth, fire)
+    potion = strength_potion()
     print("\nMethod 4 - Multiple imports:")
     print(f"create_earth(): {earth}")
     print(f"create_fire(): {fire}")
