@@ -5,7 +5,7 @@ from ..potions import healing_potion
 def philosophers_stone() -> str:
     lead = lead_to_gold()
     heal = healing_potion()
-    return f"Philosopher’s stone created using {lead} and {heal}"
+    return f"Philosopher's stone created using {lead} and {heal}"
 
 
 def elixir_of_life() -> str:
