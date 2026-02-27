@@ -9,7 +9,7 @@ def pathway_debate() -> None:
     lead = basic.lead_to_gold()
     stone = basic.stone_to_gem()
     print(f"lead_to_gold(): {lead}")
-    print(f"stone_to_gem():: {stone}")
+    print(f"stone_to_gem(): {stone}")
     print("\nTesting Relative Imports (from advanced.py):")
     philo = advanced.philosophers_stone()
     elixir = advanced.elixir_of_life()
