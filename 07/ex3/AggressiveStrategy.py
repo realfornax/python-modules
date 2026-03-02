@@ -7,7 +7,10 @@ class AggressiveSrategy:
         cards_played = []
         mana_used = 0
 
-        sorted_hand = sorted(hand, key=lambda c: c.cost)
+        def get_cost(card):
+            return card.cost
+
+        sorted_hand = sorted(hand, key=get_cost)
 
         for card in sorted_hand:
             if mana_used + card.cost <= mana_pool:
