@@ -23,6 +23,8 @@ def main() -> None:
             card_type = "Spell"
         elif isinstance(card, ArtifactCard):
             card_type = "Artifact"
+        else:
+            card_type = "Unknown"
         print(f"Drew: {card.name} ({card_type})")
         print(f"Player result: {card.play({})}\n")
     print("Polymorphism in action: Same interface, different card behaviors!")

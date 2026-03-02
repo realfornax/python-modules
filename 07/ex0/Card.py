@@ -1,3 +1,4 @@
+from typing import Dict, Any
 from abc import ABC, abstractmethod
 
 
@@ -8,10 +9,10 @@ class Card(ABC):
         self.rarity = rarity
 
     @abstractmethod
-    def play(self, game_state: dict) -> None:
+    def play(self, game_state: Dict) -> Dict[str, Any]:
         pass
 
-    def get_card_info(self) -> dict:
+    def get_card_info(self) -> Dict:
         return {
             'name': self.name,
             'cost': self.cost,

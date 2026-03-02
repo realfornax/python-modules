@@ -1,4 +1,5 @@
 import random
+from typing import Dict, Any
 from ex0.Card import Card
 from ex0.CreatureCard import CreatureCard
 from ex1.ArtifactCard import ArtifactCard
@@ -27,7 +28,7 @@ class Deck:
             return self.cards.pop()
         raise IndexError("Cannot draw from an invalid card")
 
-    def get_deck_status(self) -> dict:
+    def get_deck_status(self) -> Dict[str, Any]:
         total_cards = len(self.cards)
         creatures = sum(
             1 for card in self.cards
