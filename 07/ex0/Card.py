@@ -11,8 +11,12 @@ class Card(ABC):
     def play(self, game_state: dict) -> None:
         pass
 
-    def get_card_info(self) -> str:
-        return self.get_card_info()
+    def get_card_info(self) -> dict:
+        return {
+            'name': self.name,
+            'cost': self.cost,
+            'rarity': self.rarity
+        }
 
-    def is_playable(self, available_mana: int) -> int:
-        return available_mana
+    def is_playable(self, available_mana: int) -> bool:
+        return available_mana >= self.cost
