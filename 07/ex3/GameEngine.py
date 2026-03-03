@@ -1,4 +1,4 @@
-from typing import Dict, List, Any
+from typing import Dict, Any
 from ex3.CardFactory import CardFactory
 from ex3.GameStrategy import GameStrategy
 
@@ -28,7 +28,7 @@ class GameEngine:
         self.cards_created += len(hand)
         self.turns_simulated += 1
         turn_result = self.strategy.execute_turn(hand, battlefield)
-        self.total_damage += turn_result.get('damaege_dealt', 0)
+        self.total_damage += turn_result.get('damage_dealt', 0)
         return turn_result
 
     def get_engine_status(self) -> Dict[str, Any]:

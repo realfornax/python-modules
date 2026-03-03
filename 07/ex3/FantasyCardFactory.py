@@ -27,6 +27,6 @@ class FantasyCardFactory(CardFactory):
     def get_supported_types(self) -> Dict[str, List[str]]:
         return {
             'creature': ['dragon', 'goblin'],
-            'spell': ['bolt'],
+            'spell': ['fireball'],
             'artifact': ['mana_ring']
         }
