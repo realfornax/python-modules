@@ -6,6 +6,10 @@ class AggressiveSrategy:
         mana_pool = 5
         cards_played = []
         mana_used = 0
+        damage_dealt = 0
+
+        for unit in battlefield:
+            damage_dealt += getattr(unit, 'attack', 0)
 
         def get_cost(card):
             return card.cost
@@ -16,6 +20,8 @@ class AggressiveSrategy:
             if mana_used + card.cost <= mana_pool:
                 cards_played.append(card.name)
                 mana_used += card.cost
+                if card.name == "Lighting Bolt":
+                    damage_dealt += 3
 
         return {
             'cards_played': cards_played,
