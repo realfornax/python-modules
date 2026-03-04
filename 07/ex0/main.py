@@ -5,7 +5,7 @@ def main() -> None:
     print("\n=== DataDeck Card Foundation ===\n")
     print("Testing Abstract Base Class Design:\n")
     print("CreatureCard Info:")
-    dragon = CreatureCard("Fire Dragon", 5, "Legandary", -7, 5)
+    dragon = CreatureCard("Fire Dragon", 5, "Legandary", 7, 5)
     print(dragon.get_card_info())
     print("Playing Fire Dragon with 6 mana available:")
     print("Playable:", dragon.is_playable(6))
@@ -18,4 +18,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print(e)

@@ -20,7 +20,9 @@ def main() -> None:
     print(f"Actions: {engine.simulate_turn()}")
     print("\nGame Report:")
     print(f"{engine.get_engine_status()}")
-    print("\nAbstract Factory + Strategy Pattern: Maximum flexibility achieved")
+    print(
+        "\nAbstract Factory + Strategy Pattern: Maximum flexibility achieved"
+        )
 
 
 if __name__ == "__main__":
