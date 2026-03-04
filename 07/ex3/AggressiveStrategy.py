@@ -1,8 +1,9 @@
-from typing import List
+from typing import Dict, List, Any
 
 
 class AggressiveSrategy:
-    def execute_turn(self, hand: list, battlefield: list) -> dict:
+    def execute_turn(self, hand: List[Any],
+                     battlefield: List[Any]) -> Dict[str, Any]:
         mana_pool = 5
         cards_played = []
         mana_used = 0
@@ -33,11 +34,12 @@ class AggressiveSrategy:
     def get_strategy_name(self) -> str:
         return "AggresiveStrategy"
 
-    def prioritize_targets(self, available_targets: List) -> List:
+    def prioritize_targets(self,
+                           available_targets: List[Any]) -> List[Any]:
         primary = []
         secondary = []
         for target in available_targets:
-            if "Player" in target or "Hero" in target:
+            if "Player" in target:
                 primary.append(target)
             else:
                 secondary.append(target)

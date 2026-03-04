@@ -1,20 +1,12 @@
 from typing import Dict, List, Any
-from enum import Enum
 from ex0.Card import Card
-
-
-class EffectType(str, Enum):
-    DAMAGE = "Damage"
-    HEALING = "Healing"
-    BUFF = "Buff"
-    DEBUFF = "Debuff"
 
 
 class SpellCard(Card):
     def __init__(self, name: str, cost: int,
                  rarity: str, effect_type: str) -> None:
         super().__init__(name, cost, rarity)
-        self.effect_type = EffectType(effect_type).value
+        self.effect_type = effect_type
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
         game_state['last_card_played'] = self.name
