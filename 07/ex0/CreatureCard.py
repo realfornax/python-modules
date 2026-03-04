@@ -15,14 +15,11 @@ class CreatureCard(Card):
             raise ValueError("Health must be a posivite number")
 
     def play(self, game_state: dict) -> dict:
-        current_turn = game_state.get("turn", 1)
-        active_player = game_state.get("player", "Player 1")
+        game_state['last_card_playerd'] = self.name
         return {
             'card_played': self.name,
             'mana_used': self.cost,
             'effect': 'Creature summoned to battlefield',
-            'turn': current_turn,
-            'caster': active_player
         }
 
     def attack_target(self, target: str) -> dict:

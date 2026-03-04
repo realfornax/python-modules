@@ -11,6 +11,7 @@ class ArtifactCard(Card):
         self.effect = effect
 
     def play(self, game_state: Dict) -> Dict[str, Any]:
+        game_state['last_played_card'] = self.name
         return {
             'card_played': self.name,
             'mana_used': self.cost,

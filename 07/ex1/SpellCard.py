@@ -1,25 +1,23 @@
-from enum import Enum
 from typing import Dict, List, Any
+from enum import Enum
 from ex0.Card import Card
 
 
-class Rarity(str, Enum):
-    COMMON = "Common"
-    RARE = "Rare"
-    EPIC = "Epic"
-    LEGENDARY = "Legendary"
+class EffectType(str, Enum):
+    DAMAGE = "Damage"
+    HEALING = "Healing"
+    BUFF = "Buff"
+    DEBUFF = "Debuff"
 
 
 class SpellCard(Card):
     def __init__(self, name: str, cost: int,
                  rarity: str, effect_type: str) -> None:
-        rarities = [rare.value for rare in Rarity]
-        if rarity not in rarities:
-            raise ValueError("Invalid rarity.")
         super().__init__(name, cost, rarity)
-        self.effect_type = effect_type
+        self.effect_type = EffectType(effect_type).value
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
+        game_state['last_card_played'] = self.name
         return {
             'card_played': self.name,
             'mana_used': self.cost,
