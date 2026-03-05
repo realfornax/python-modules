@@ -10,6 +10,15 @@ class GameEngine:
         self.turns_simulated = 0
         self.total_damage = 0
         self.cards_created = 0
+        self.hand = []
+
+    def create_hand(self):
+        cards = [
+            self.factory.create_creature("dragon"),
+            self.factory.create_artifact("golbin"),
+            self.factory.create_spell("mana_ring")
+        ]
+        self.hand.append(cards)
 
     def configure_engine(self, factory: CardFactory,
                          strategy: GameStrategy) -> None:

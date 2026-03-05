@@ -28,7 +28,7 @@ class AggressiveSrategy(GameStrategy):
             'cards_played': cards_played,
             'mana_used': mana_used,
             'targets_attacked': targets,
-            'damage_dealt': 8 + damage_dealt
+            'damage_dealt': damage_dealt
         }
 
     def get_strategy_name(self) -> str:

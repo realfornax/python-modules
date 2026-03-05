@@ -22,9 +22,9 @@ class Card(ABC):
             raise ValueError("Cost must be a positive number")
         self.rarity = Rarity(rarity).value
 
-    @abstractmethod
     def play(self, game_state: Dict) -> Dict[str, Any]:
         pass
+    play = abstractmethod(play)
 
     def get_card_info(self) -> Dict:
         return {

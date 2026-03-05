@@ -14,6 +14,7 @@ class TournamentCard(Card, Combatable, Rankable):
         self.losses = 0
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
+        game_state['last_played_card'] = self.name
         return {
             "action": "play",
             "card": self.name
@@ -26,11 +27,11 @@ class TournamentCard(Card, Combatable, Rankable):
             "target": target
         }
 
-    def defend(self, damage: int) -> Dict[str, Any]:
+    def defend(self, incoming_damage: int) -> Dict[str, Any]:
         return {
             "action": "defend",
             "card": self.name,
-            "damage_taken": damage
+            "damage_taken": incoming_damage
         }
 
     def get_combat_stats(self) -> Dict[str, Any]:
@@ -40,6 +41,7 @@ class TournamentCard(Card, Combatable, Rankable):
         }
 
     def calculate_rating(self) -> int:
+        self.rating = self.rating + (self.wins * 16) - (self.losses * 16)
         return self.rating
 
     def update_wins(self, wins: int) -> None:

@@ -14,18 +14,15 @@ class ELiteCard(Card, Combatable, Magical):
     def __init__(self, name: str, cost: int, rarity: str,
                  attack_power: int, defense: int, mana: int) -> None:
         super().__init__(name, cost, rarity)
-        if attack_power > 0:
-            self.attack_power = attack_power
-        else:
+        if attack_power < 0:
             raise ValueError("Attack power must be a positive integer")
-        if defense > 0:
-            self.defense = defense
-        else:
+        self.attack_power = attack_power
+        if defense < 0:
             raise ValueError("Defense must be a positive integer")
-        if mana > 0:
-            self.mana = mana
-        else:
+        self.defense = defense
+        if mana < 0:
             raise ValueError("Mana must be a positive integer")
+        self.mana = mana
         self.combat_type = CombatType.MELEE
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
@@ -61,7 +58,10 @@ class ELiteCard(Card, Combatable, Magical):
 
     def cast_spell(self, spell_name: str,
                    targets: List[str]) -> Dict[str, Any]:
-        mana_cost = 4
+        mana_cost = random.randint(1, 4) * len(targets)
+        if mana_cost > self.mana:
+            raise ValueError("Not enough mana!")
+        self.mana -= mana_cost
         return {
             'caster': self.name,
             'spell': spell_name,
