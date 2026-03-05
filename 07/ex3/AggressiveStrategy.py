@@ -1,7 +1,8 @@
 from typing import Dict, List, Any
+from ex3.GameStrategy import GameStrategy
 
 
-class AggressiveSrategy:
+class AggressiveSrategy(GameStrategy):
     def execute_turn(self, hand: List[Any],
                      battlefield: List[Any]) -> Dict[str, Any]:
         mana_pool = 5
@@ -21,14 +22,13 @@ class AggressiveSrategy:
             if mana_used + card.cost <= mana_pool:
                 cards_played.append(card.name)
                 mana_used += card.cost
-                if card.name == "Lighting Bolt":
-                    damage_dealt += 3
 
+        targets = self.prioritize_targets(['Ememy Player'])
         return {
             'cards_played': cards_played,
             'mana_used': mana_used,
-            'targets_attacked': self.prioritize_targets(['Enemy Player']),
-            'damage_dealt': 8
+            'targets_attacked': targets,
+            'damage_dealt': 8 + damage_dealt
         }
 
     def get_strategy_name(self) -> str:

@@ -14,9 +14,18 @@ class ELiteCard(Card, Combatable, Magical):
     def __init__(self, name: str, cost: int, rarity: str,
                  attack_power: int, defense: int, mana: int) -> None:
         super().__init__(name, cost, rarity)
-        self.attack_power = attack_power
-        self.defense = defense
-        self.mana = mana
+        if attack_power > 0:
+            self.attack_power = attack_power
+        else:
+            raise ValueError("Attack power must be a positive integer")
+        if defense > 0:
+            self.defense = defense
+        else:
+            raise ValueError("Defense must be a positive integer")
+        if mana > 0:
+            self.mana = mana
+        else:
+            raise ValueError("Mana must be a positive integer")
         self.combat_type = CombatType.MELEE
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
@@ -71,3 +80,13 @@ class ELiteCard(Card, Combatable, Magical):
         return {
             'mana': self.mana
         }
+
+    def get_capabilities(self, name: str) -> List[str]:
+        if name == "Card":
+            return ['play', 'get_card_info', 'is_playable']
+        elif name == "Combatable":
+            return ['attack', 'defend', 'get_combat_stats']
+        elif name == "Magical":
+            return ['cast_spell', 'channel_mana', 'get_magic_stats']
+        else:
+            return ['None']

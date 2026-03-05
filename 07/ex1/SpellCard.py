@@ -6,7 +6,10 @@ class SpellCard(Card):
     def __init__(self, name: str, cost: int,
                  rarity: str, effect_type: str) -> None:
         super().__init__(name, cost, rarity)
-        self.effect_type = effect_type
+        if effect_type is not None:
+            self.effect_type = effect_type
+        else:
+            raise ValueError("Effect type is invalid")
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
         game_state['last_card_played'] = self.name

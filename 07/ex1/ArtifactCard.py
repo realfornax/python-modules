@@ -7,8 +7,14 @@ class ArtifactCard(Card):
                  rarity: str, durability: int,
                  effect: str) -> None:
         super().__init__(name, cost, rarity)
-        self.durability = durability
-        self.effect = effect
+        if durability > 0:
+            self.durability = durability
+        else:
+            raise ValueError("Durability must be a positive number")
+        if effect is not None:
+            self.effect = effect
+        else:
+            raise ValueError("Effect type is invalid")
 
     def play(self, game_state: Dict) -> Dict[str, Any]:
         game_state['last_played_card'] = self.name

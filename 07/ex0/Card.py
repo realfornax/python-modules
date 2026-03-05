@@ -12,8 +12,14 @@ class Rarity(str, Enum):
 
 class Card(ABC):
     def __init__(self, name: str, cost: int, rarity: str) -> None:
-        self.name = name
-        self.cost = cost
+        if name is not None:
+            self.name = name
+        else:
+            raise ValueError("Name is invalid")
+        if cost > 0:
+            self.cost = cost
+        else:
+            raise ValueError("Cost must be a positive number")
         self.rarity = Rarity(rarity).value
 
     @abstractmethod
