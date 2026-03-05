@@ -39,7 +39,7 @@ class AggressiveSrategy:
         primary = []
         secondary = []
         for target in available_targets:
-            if "Player" in target:
+            if "Enemy Player" in target:
                 primary.append(target)
             else:
                 secondary.append(target)

@@ -8,7 +8,6 @@ from ex2.Magical import Magical
 
 class CombatType(Enum):
     MELEE = "melee"
-    MAGIC = "magic"
 
 
 class ELiteCard(Card, Combatable, Magical):
