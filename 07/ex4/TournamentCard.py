@@ -1,3 +1,4 @@
+import random
 from typing import Dict, Any
 from ex0.Card import Card
 from ex2.Combatable import Combatable
@@ -12,6 +13,8 @@ class TournamentCard(Card, Combatable, Rankable):
         self.rating = initial_rating
         self.wins = 0
         self.losses = 0
+        self.health = 50
+        self.attack_power = random.randint(5, 60)
 
     def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
         game_state['last_played_card'] = self.name
@@ -20,24 +23,28 @@ class TournamentCard(Card, Combatable, Rankable):
             "card": self.name
         }
 
-    def attack(self, target: Any) -> Dict[str, Any]:
+    def get_combat_stats(self) -> Dict[str, Any]:
         return {
-            "action": "attack",
-            "attacker": self.name,
-            "target": target
+            "attack": self.attack_power,
+            "health": self.health
         }
 
+    def attack(self, target: Any) -> Dict[str, Any]:
+        if isinstance(target, TournamentCard):
+            return {
+                "action": "attack",
+                "attacker": self.name,
+                "target": target.name,
+                "damage": self.attack_power
+            }
+        raise ValueError("Not a valid target")
+
     def defend(self, incoming_damage: int) -> Dict[str, Any]:
+        self.health -= incoming_damage
         return {
             "action": "defend",
             "card": self.name,
             "damage_taken": incoming_damage
-        }
-
-    def get_combat_stats(self) -> Dict[str, Any]:
-        return {
-            "attack": 5,
-            "health": 5
         }
 
     def calculate_rating(self) -> int:

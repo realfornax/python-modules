@@ -10,15 +10,17 @@ class FantasyCardFactory(CardFactory):
     def create_creature(self, name_or_power: str | int | None = None) -> Card:
         if name_or_power == "dragon":
             return CreatureCard("Fire Dragon", 5, "Legendary", 7, 5)
-        elif name_or_power == "golbin":
+        elif name_or_power == "goblin":
             return CreatureCard("Goblin Warrior", 2, "Common", 3, 2)
         raise ValueError("Error creating creature card")
 
     def create_spell(self, name_or_power: str | int | None = None) -> Card:
         if name_or_power == "bolt":
-            return SpellCard("Lightning Bolt", 3, "Common", "Deal 3 damage")
+            return SpellCard(
+                "Lightning Bolt", 3, "Common", "Deal 3 damage to target")
         elif name_or_power == "fireball":
-            return SpellCard("Fireball", 3, "Common", "Deal 3 damage")
+            return SpellCard(
+                "Fireball", 3, "Common", "Deal 3 damage to target")
         raise ValueError("Error creating spell card")
 
     def create_artifact(self, name_or_power: str | int | None = None) -> Card:

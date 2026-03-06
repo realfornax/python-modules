@@ -83,10 +83,10 @@ class ELiteCard(Card, Combatable, Magical):
 
     def get_capabilities(self, name: str) -> List[str]:
         if name == "Card":
-            return ['play', 'get_card_info', 'is_playable']
+            return [m for m in dir(Card) if not m.startswith("_")]
         elif name == "Combatable":
-            return ['attack', 'defend', 'get_combat_stats']
+            return [m for m in dir(Combatable) if not m.startswith("_")]
         elif name == "Magical":
-            return ['cast_spell', 'channel_mana', 'get_magic_stats']
+            return [m for m in dir(Magical) if not m.startswith("_")]
         else:
             return ['None']

@@ -25,7 +25,5 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-        # cap = [m for m in dir(ELiteCard) if not m.startswith("_")]
-        # print(cap)
     except Exception as e:
         print(e)

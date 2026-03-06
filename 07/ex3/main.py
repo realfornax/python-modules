@@ -6,19 +6,24 @@ from ex3.GameEngine import GameEngine
 def main() -> None:
     print("\n=== DataDeck Game Engine ===\n")
     print("Configuring Fantasy Card Game...")
+
     factory = FantasyCardFactory()
     strategy = AggressiveSrategy()
     engine = GameEngine()
+
     engine.configure_engine(factory, strategy)
-    engine.create_hand()
     print("Factory: FanstasyCardFactory")
     print(f"Strategy: {strategy.get_strategy_name()}")
     print(f"Available types: {factory.get_supported_types()}")
+
     print("\nSimulating aggressive turn...")
-    print(f"Hand: {engine.hand}")
+    engine.create_hand()
+    print(f"Hand: {engine.get_hand_display()}")
+
     print("\nTurn execution:")
     print(f"Strategy: {strategy.get_strategy_name()}")
     print(f"Actions: {engine.simulate_turn()}")
+
     print("\nGame Report:")
     print(f"{engine.get_engine_status()}")
     print(

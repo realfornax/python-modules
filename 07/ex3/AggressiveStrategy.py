@@ -1,5 +1,11 @@
 from typing import Dict, List, Any
+from enum import Enum
 from ex3.GameStrategy import GameStrategy
+
+
+class AttackType(Enum):
+    ATTACK = "attack"
+    DEFENSE = "defense"
 
 
 class AggressiveSrategy(GameStrategy):
@@ -11,7 +17,7 @@ class AggressiveSrategy(GameStrategy):
         damage_dealt = 0
 
         for unit in battlefield:
-            damage_dealt += getattr(unit, 'attack', 0)
+            damage_dealt += getattr(unit, AttackType.ATTACK.value, 0)
 
         def get_cost(card):
             return card.cost
@@ -22,8 +28,12 @@ class AggressiveSrategy(GameStrategy):
             if mana_used + card.cost <= mana_pool:
                 cards_played.append(card.name)
                 mana_used += card.cost
+                if hasattr(card, AttackType.ATTACK.value):
+                    damage_dealt += card.attack
+                elif "Fireball" in card.name or "Lightning Bolt" in card.name:
+                    damage_dealt += 3
 
-        targets = self.prioritize_targets(['Ememy Player'])
+        targets = self.prioritize_targets(['Enemy Player'])
         return {
             'cards_played': cards_played,
             'mana_used': mana_used,

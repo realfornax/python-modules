@@ -24,16 +24,33 @@ class TournamentPlatform:
         card1 = self.cards[card1_id]
         card2 = self.cards[card2_id]
 
-        winner = random.choice([card1, card2])
-        loser = card1 if winner == card2 else card2
+        self.matches_played += 1
+
+        if random.choice([True, False]):
+            first, second = card1, card2
+        else:
+            first, second = card2, card1
+
+        attack = first.attack(second)
+        second.defend(attack["damage"])
+
+        if second.health > 0:
+            reattack = second.attack(first)
+            first.defend(reattack["damage"])
+
+        if first.health > second.health:
+            winner, loser = first, second
+        elif second.health > first.health:
+            winner, loser = second, first
+        else:
+            winner = random.choice([card1, card2])
+            loser = card1 if winner == card2 else card2
 
         winner.update_wins(1)
         loser.update_losses(1)
 
-        rating_change = 16
-        winner.rating += rating_change
-        loser.rating -= rating_change
-        self.matches_played += 1
+        winner.calculate_rating()
+        loser.calculate_rating()
 
         return {
             'winner': winner.card_id,

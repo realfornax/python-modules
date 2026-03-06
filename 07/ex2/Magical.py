@@ -3,14 +3,14 @@ from abc import ABC, abstractmethod
 
 
 class Magical(ABC):
-    @abstractmethod
     def cast_spell(self, spell_name: str, targets: list) -> Dict[str, Any]:
         pass
+    cast_spell = abstractmethod(cast_spell)
 
-    @abstractmethod
     def channel_mana(self, amount: int) -> Dict[str, Any]:
         pass
+    channel_mana = abstractmethod(channel_mana)
 
-    @abstractmethod
     def get_magic_stats(self) -> Dict[str, Any]:
         pass
+    get_magic_stats = abstractmethod(get_magic_stats)

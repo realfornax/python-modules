@@ -1,3 +1,4 @@
+from tpying import Dict, Any
 from ex0.Card import Card
 
 
@@ -5,16 +6,14 @@ class CreatureCard(Card):
     def __init__(self, name: str, cost: int, rarity: str,
                  attack: int, health: int) -> None:
         super().__init__(name, cost, rarity)
-        if attack > 0:
-            self.attack = attack
-        else:
+        if attack < 0:
             raise ValueError("Attack must be a positive number")
-        if health > 0:
-            self.health = health
-        else:
+        self.attack = attack
+        if health < 0:
             raise ValueError("Health must be a posivite number")
+        self.health = health
 
-    def play(self, game_state: dict) -> dict:
+    def play(self, game_state: Dict[str, Any]) -> Dict[str, Any]:
         game_state['last_card_playerd'] = self.name
         return {
             'card_played': self.name,
@@ -22,7 +21,7 @@ class CreatureCard(Card):
             'effect': 'Creature summoned to battlefield',
         }
 
-    def attack_target(self, target: str) -> dict:
+    def attack_target(self, target: str) -> Dict[str, Any]:
         return {
             'attacker': self.name,
             'target': target,
@@ -30,7 +29,7 @@ class CreatureCard(Card):
             'combat_resolved': True
         }
 
-    def get_card_info(self) -> dict:
+    def get_card_info(self) -> Dict[str, Any]:
         return {
             'name': self.name,
             'cost': self.cost,
