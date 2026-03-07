@@ -4,12 +4,19 @@ import site
 
 
 def main() -> None:
-    package = site.getusersitepackages()
-    python = sys.path
-    system = os.path.abspath
-    print("Package: ", package)
-    print("Python: ", python)
-    print("System: ", system)
+    base_prefix = sys.base_prefix
+    prefix = sys.prefix
+    if (base_prefix == prefix):
+        print("\nMATRIX STATUS: You're still plugged in\n")
+        print("Current Python:", prefix)
+        print("Virtual Environment: None detected")
+        print("\nWARNING: You're in the global environment!")
+        print("The machines can see everything you install")
+    else:
+        print("\nMATRIX STATUS: Welcome to the construct\n")
+        print("Current Python:", prefix)
+        print("Virtual Environment: folder")
+        print("ENvironment Path:", prefix)
 
 
 if __name__ == "__main__":
