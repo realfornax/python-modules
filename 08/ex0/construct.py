@@ -1,6 +1,4 @@
 import sys
-import os
-import site
 
 
 def main() -> None:
