@@ -6,13 +6,13 @@ def main() -> None:
     prefix = sys.prefix
     if (base_prefix == prefix):
         print("\nMATRIX STATUS: You're still plugged in\n")
-        print("Current Python:", prefix)
+        print("Current Python:", sys.executable)
         print("Virtual Environment: None detected")
         print("\nWARNING: You're in the global environment!")
         print("The machines can see everything you install")
     else:
         print("\nMATRIX STATUS: Welcome to the construct\n")
-        print("Current Python:", prefix)
+        print("Current Python:", sys.executable)
         print("Virtual Environment: folder")
         print("ENvironment Path:", prefix)
 
