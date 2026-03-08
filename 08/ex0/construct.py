@@ -22,7 +22,7 @@ def main() -> None:
         print("\nMATRIX STATUS: Welcome to the construct\n")
         print("Current Python:", executable)
         print("Virtual Environment:", basename(prefix))
-        print("ENvironment Path:", environ.get('VIRTUAL_ENV'))
+        print("Environment Path:", environ.get('VIRTUAL_ENV'))
         print("\nSUCCESS: You're in an isolated environment!")
         print("Safe to install packages without affecting")
         print("the global system.")
