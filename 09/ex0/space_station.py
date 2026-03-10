@@ -23,7 +23,7 @@ def main() -> None:
             crew_size=6,
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance="2026-03-09T12:00:00",
+            last_maintenance="2026-03-10T12:00:00",
             is_operational=True
         )
         print("Valid station created:")
@@ -46,7 +46,11 @@ def main() -> None:
             last_maintenance="2026-03-09T12:00:00",
             is_operational=True
         )
-        print(invalid_station)
+        print(f"ID: {invalid_station.station_id}")
+        print(f"Name: {invalid_station.name}")
+        print(f"Crew: {invalid_station.crew_size} people")
+        print(f"Power: {invalid_station.power_level}%")
+        print(f"Oxygen: {invalid_station.oxygen_level}%")
     except ValidationError as e:
         print("Expected validation error:")
         errors = e.errors()
@@ -55,4 +59,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print("ERROR:", e)

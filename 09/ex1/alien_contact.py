@@ -48,7 +48,7 @@ def main() -> None:
     try:
         valid_contact = AlientContact(
             contact_id="AC_2024_001",
-            timestamp="2024-01-09T12:00:00",
+            timestamp="2026-03-10T12:00:00",
             location="Area 51, Nevada",
             contact_type=ContactType.RADIO,
             signal_strength=8.5,
@@ -91,4 +91,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print("ERROR:", e)
