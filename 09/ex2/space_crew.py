@@ -94,7 +94,6 @@ def main() -> None:
                     years_experience=6)
             ]
         )
-        print("Valid mission created:")
         print(f"Mission: {valid_mission.mission_name}")
         print(f"ID: {valid_mission.mission_id}")
         print(f"Destination: {valid_mission.destination}")
@@ -124,7 +123,6 @@ def main() -> None:
                     years_experience=5)
             ]
         )
-        print("Valid mission created:")
         print(f"Mission: {invalid_mission.mission_name}")
         print(f"ID: {invalid_mission.mission_id}")
         print(f"Destination: {invalid_mission.destination}")

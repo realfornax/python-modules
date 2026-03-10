@@ -10,7 +10,7 @@ class SpaceStation(BaseModel):
     oxygen_level: float = Field(ge=0.0, le=100.0)
     last_maintenance: datetime = Field()
     is_operational: bool = Field(default=True)
-    notes: str = Field(max_length=200, default=None)
+    notes: str | None = Field(max_length=200, default=None)
 
 
 def main() -> None:
