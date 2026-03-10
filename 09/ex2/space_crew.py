@@ -43,7 +43,7 @@ class SpaceMission(BaseModel):
         )
         if not rank_check:
             raise ValueError(
-                "Must have at least one Commander or Captain"
+                "Mission must have at least one Commander or Captain"
             )
         if self.duration_days > 365:
             exp = sum(1 for m in self.crew if m.years_experience >= 5)
