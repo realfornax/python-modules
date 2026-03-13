@@ -1,35 +1,35 @@
 def artifact_sorter(artifacts: list[dict]) -> list[dict]:
     sorted_list = sorted(
-        artifacts, key=lambda power: power['power'], reverse=True
+        artifacts, key=lambda artifact: artifact['power'], reverse=True
     )
     return sorted_list
 
 
 def power_filter(mages: list[dict], min_power: int) -> list[dict]:
-    filter_list = filter(
-        lambda power: power['power'] >= min_power, mages
+    filter_list = list(
+        filter(lambda mage: mage['power'] >= min_power, mages)
     )
     return filter_list
 
 
 def spell_transformer(spells: list[str]) -> list[str]:
-    map_list = map(
-        lambda name: '* ' + str(name) + ' *', spells
+    map_list = list(
+        map(lambda name: '* ' + str(name) + ' *', spells)
     )
     return map_list
 
 
 def mage_stats(mages: list[dict]) -> dict:
     max_power = max(
-        mages, lambda power: power['power']
-    )
+        mages, key=lambda mage: mage['power']
+    )['power']
     min_power = min(
-        mages, lambda power: power['power']
+        mages, key=lambda mage: mage['power']
+    )['power']
+    map_power = list(
+        map(lambda mage: mage['power'], mages)
     )
-    map_power = map(
-        lambda power: power['power'], mages
-    )
-    avg_power = sum(map_power)
+    avg_power = sum(map_power) / len(map_power)
     return {
         "max_power": max_power,
         "min_power": min_power,
@@ -53,7 +53,13 @@ def main() -> None:
     for element in transformer:
         print(element, end=" ")
     print()
+    print("\nTesting mage status...")
+    mage_list = mage_stats(artifact_list)
+    print(mage_list)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print("ERROR:", e)
