@@ -7,15 +7,15 @@ def spell_combiner(spell1: callable, spell2: callable) -> callable:
 
 
 def power_amplifier(base_spell: callable, multiplier: int) -> callable:
-    def multiply():
-        damage = base_spell()
+    def multiply(*args, **kwargs):
+        damage = base_spell(*args, **kwargs)
         return damage * multiplier
     return multiply
 
 
 def conditional_caster(condition: callable, spell: callable) -> callable:
     def check(*args, **kwargs):
-        if condition(*args, **kwargs) == True:
+        if condition(*args, **kwargs):
             return spell(*args, **kwargs)
         return "Spell fizzled"
     return check
@@ -61,7 +61,6 @@ def main() -> None:
     print("\nTesting spell_sequence...")
     sequence = spell_sequence([fireball, heal])
     print(sequence("Dragon"))
-
 
 
 if __name__ == "__main__":

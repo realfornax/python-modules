@@ -30,11 +30,12 @@ def mage_stats(mages: list[dict]) -> dict:
         map(lambda mage: mage['power'], mages)
     )
     avg_power = sum(map_power) / len(map_power)
-    return {
+    result = {
         "max_power": max_power,
         "min_power": min_power,
         "avg_power": avg_power
     }
+    return result
 
 
 def main() -> None:
