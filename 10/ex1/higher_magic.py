@@ -22,7 +22,12 @@ def conditional_caster(condition: callable, spell: callable) -> callable:
 
 
 def spell_sequence(spells: list[callable]) -> callable:
-    pass
+    def sequence(*args, **kwargs):
+        result = []
+        for spell in spells:
+            result.append(spell(*args, **kwargs))
+        return result
+    return sequence
 
 
 def main() -> None:
@@ -50,8 +55,12 @@ def main() -> None:
         return target == "Dragon"
 
     caster = conditional_caster(dragon, fireball)
-    print(caster("Dragon", "a"))
+    print(caster("Dragon"))
     print(caster("Golbin"))
+
+    print("\nTesting spell_sequence...")
+    sequence = spell_sequence([fireball, heal])
+    print(sequence("Dragon"))
 
 
 
